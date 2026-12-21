@@ -5,7 +5,8 @@ const ScanLog = require("../Models/scanLogModel");
 const Scanner = require("../Models/scannerModel");
 const { compare } = require("../../Utils/semver");
 const { signToken } = require("../../Utils/authHelpers");
-const { generateOTP, sendOtpEmail } = require("../../Utils/otp");
+const crypto = require("crypto");
+const { generateOTP, sendOtpEmail, sendPasswordResetEmail } = require("../../Utils/otp");
 
 const OTP_TTL_MS = 5 * 60 * 1000;
 
@@ -144,7 +145,7 @@ exports.myLogs = async (req, res) => {
 };
 
 
-const forgotPassword = async (req, res) => {
+exports.forgotPassword = async (req, res) => {
   try {
     const email = String(req.body.email || "")
       .trim()
@@ -205,7 +206,7 @@ const forgotPassword = async (req, res) => {
 
 
 
-const resetPassword = async (req, res) => {
+exports.resetPassword = async (req, res) => {
   try {
     const { token, newPassword, confirmPassword } = req.body;
 
