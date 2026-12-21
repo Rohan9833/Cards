@@ -1,0 +1,8 @@
+{
+  "appId": "com.digilateral.questioinareDisplay-connection-improved",
+  "appName": "Qustionaire Display",
+  "webDir": "dist",
+  "packageClassList": [
+    "BonjourPlugin"
+  ]
+}

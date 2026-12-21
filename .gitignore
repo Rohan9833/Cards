@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+out/
+coverage/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+.cache/
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# iOS generated files
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Android generated files
+.gradle/
+local.properties
