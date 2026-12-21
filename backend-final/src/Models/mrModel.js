@@ -15,6 +15,8 @@ const mrSchema = new mongoose.Schema(
     email: { type: String, lowercase: true, trim: true },
     otp: { type: String, select: false },
     otpExpires: { type: Date },
+    passwordResetToken: { type: String, select: false },
+    passwordResetExpires: { type: Date, select: false },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true },
