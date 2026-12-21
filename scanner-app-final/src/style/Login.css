@@ -1,0 +1,7494 @@
+/* ============================================================
+   FULL-SCREEN EDGE / WHITE BORDER FIX
+   ============================================================ */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+.auth-root {
+  width: 100vw;
+  min-width: 100vw;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.auth-inner {
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.auth-center {
+  width: 100%;
+  min-width: 100%;
+}
+
+.auth-wrap {
+  width: 100%;
+  max-width: none;
+}
+
+/* Don't let the transition expose the parent background */
+.auth-transition-shell {
+  width: 100%;
+  min-width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.auth-transition-layer {
+  width: 100%;
+  min-width: 100%;
+  background: #ffffff;
+}
+
+/* Full-screen screens */
+.login-screen,
+.reg-screen {
+  width: 100%;
+  min-width: 100%;
+}
+
+/* Prevent tiny sub-pixel gaps during Motion animation */
+.auth-transition-layer {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+
+.login-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;                  /* scrolls when the keyboard opens */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: linear-gradient(180deg, #fcfbff 0%, #ffffff 58%, #fbfaff 100%);
+}
+
+/* ---------- Background: two soft blobs + faint glow ---------- */
+
+.login-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 24%,
+    rgba(238, 230, 255, 0.75) 0%,
+    transparent 55%
+  );
+}
+
+.login-bg::before,
+.login-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+}
+
+.login-bg::before {
+  width: 360px;
+  height: 260px;
+  top: -110px;
+  right: -140px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 120, 255, 0.34) 0%,
+    rgba(150, 140, 255, 0.18) 50%,
+    rgba(95, 205, 255, 0.16) 72%,
+    transparent 80%
+  );
+}
+
+.login-bg::after {
+  width: 320px;
+  height: 230px;
+  bottom: -130px;
+  left: -150px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(205, 135, 255, 0.3) 0%,
+    rgba(160, 150, 255, 0.16) 50%,
+    rgba(85, 210, 255, 0.14) 74%,
+    transparent 82%
+  );
+}
+
+/* ---------- Content ---------- */
+
+.login-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 420px;
+
+  min-height: 100%;
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding-top: max(28px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- Brand ---------- */
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-logo {
+  width: clamp(170px, 58vw, 240px);
+  height: auto;
+  display: block;
+}
+
+.login-scanner {
+  margin-top: -20px;
+  padding-left: 0.46em;              /* offsets the trailing letter-spacing */
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.46em;
+  line-height: 1;
+  color: #172d5e;
+}
+
+/* ---------- Heading ---------- */
+
+.login-heading {
+  margin-top: clamp(24px, 5.5vh, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title {
+  margin: 0;
+  font-size: clamp(42px, 13vw, 54px);
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.login-title-dark {
+  color: #0f2457;
+}
+
+.login-title-grad {
+  background: linear-gradient(90deg, #2a1fd6 0%, #9b1cf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: -50px;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  color: #68738b;
+}
+
+.login-info-pill strong {
+  margin-left: 3px;
+  font-weight: 650;
+  color: #293fce;
+}
+
+.login-info-pill strong {
+  color: #1724bc;
+  font-weight: 700;
+}
+
+/* ---------- Form ---------- */
+
+.login-form {
+  margin-top: clamp(24px, 5vh, 44px);
+}
+
+.login-input-group + .login-input-group {
+  margin-top: 14px;
+}
+
+.login-field {
+  position: relative;
+  height: 58px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #dfe3f5;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 16px rgba(45, 40, 100, 0.04);
+  overflow: hidden;                  /* clips anything inside to the pill */
+  isolation: isolate;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-field:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.login-field-invalid {
+  border-color: #dc2626;
+}
+
+.login-field-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-left: 22px;
+  color: #12366f;
+}
+
+.login-field-divider {
+  flex: 0 0 1.5px;
+  width: 1.5px;
+  height: 28px;
+  margin: 0 4px 0 16px;
+  background: #e6e8f4;
+  border-radius: 2px;
+}
+
+.login-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;                   /* 16px prevents iOS zoom on focus */
+  font-weight: 450;
+  color: #152f63;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.login-field input::placeholder {
+  color: #19396f;
+  opacity: 1;
+}
+
+/* iOS autofill / password-manager highlight */
+.login-field input:-webkit-autofill,
+.login-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #152f63;
+  caret-color: #152f63;
+}
+
+.login-password-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #173a76;
+  cursor: pointer;
+}
+
+/* ---------- Forgot ---------- */
+
+.login-forgot-wrapper {
+  margin-top: 12px;
+  padding-right: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login-forgot {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5d12ed;
+  cursor: pointer;
+}
+
+/* ---------- Login button ---------- */
+
+.login-button {
+  width: 100%;
+  height: 62px;
+  margin-top: clamp(14px, 3vh, 26px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    100deg,
+    #10d3e6 0%,
+    #087ee9 38%,
+    #4226f3 68%,
+    #b80cff 100%
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(82, 47, 225, 0.22);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.login-button:active {
+  transform: scale(0.99);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.login-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Create account ---------- */
+
+.login-create-account {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14.5px;
+  color: #687894;
+}
+
+.login-create-account button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  color: #5914df;
+  cursor: pointer;
+}
+
+/* ---------- Short / narrow phones ---------- */
+
+@media (max-height: 700px) {
+  .login-logo { width: 150px; }
+  .login-field { height: 52px; }
+  .login-button { height: 54px; }
+}
+
+@media (max-width: 360px) {
+  .login-info-pill { font-size: 12px; }
+}
+
+
+/* ============================================================
+   REGISTER — CLEAN / MINIMAL
+   ============================================================ */
+
+.reg-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  z-index: 5;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: #ffffff;
+}
+
+.reg-content {
+  width: 100%;
+  max-width: 400px;
+
+  min-height: 100%;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+}
+
+/* ---------- Header ---------- */
+
+.reg-back {
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #111827;
+  cursor: pointer;
+}
+
+.reg-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.reg-subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.reg-steps {
+  margin-top: 20px;
+}
+
+/* ---------- Form ---------- */
+
+.reg-form {
+  margin-top: 24px;
+}
+
+.reg-group {
+  margin-top: 12px;
+}
+
+.reg-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Field ---------- */
+
+.reg-field {
+  height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reg-field:focus-within {
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.reg-field-invalid {
+  border-color: #dc2626;
+}
+
+.reg-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;                   /* stops iOS zoom on focus */
+  color: #111827;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.reg-field input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.reg-field input:-webkit-autofill,
+.reg-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+}
+
+.reg-password-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+/* ---------- Strength (one bar + one line) ---------- */
+
+.reg-strength {
+  margin-top: 10px;
+}
+
+.reg-strength-bars {
+  display: flex;
+  gap: 4px;
+}
+
+.reg-strength-bars span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #e5e7eb;               /* filled bars get an inline color from JSX */
+  transition: background-color 0.3s ease;
+}
+
+.reg-strength-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.reg-strength-hint span {
+  font-weight: 600;
+}
+
+/* ---------- Button ---------- */
+
+.reg-button {
+  width: 100%;
+  height: 54px;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    100deg,
+    #10d3e6 0%,
+    #087ee9 38%,
+    #4226f3 68%,
+    #b80cff 100%
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.reg-button:active {
+  transform: scale(0.99);
+}
+
+.reg-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.reg-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: reg-spin 0.7s linear infinite;
+}
+
+@keyframes reg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Footer ---------- */
+
+.reg-signin {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.reg-signin button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   OTP — CLEAN / MINIMAL
+   ============================================================ */
+
+.otp-email {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-all;
+}
+
+.otp-wrap {
+  margin-top: 28px;
+}
+
+/* The six visible boxes (the real input is hidden on top of them) */
+.otp-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otp-box-active {
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.otp-box-filled {
+  border-color: #c4b5fd;
+}
+
+.otp-box-error {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* ---------- Resend ---------- */
+
+.otp-resend {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.otp-resend button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+  cursor: pointer;
+}
+
+.otp-resend button:disabled {
+  color: #9ca3af;
+  cursor: default;
+}
+
+.otp-note {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9ca3af;
+}
+
+
+/* ============================================================
+   PREMIUM MOTION SYSTEM
+   Animation only — design/layout unchanged
+   ============================================================ */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ============================================================
+   AMBIENT BACKGROUND
+   ============================================================ */
+
+@keyframes loginAmbientMove {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.login-bg::before {
+  animation:
+    loginAmbientMove
+    12s
+    ease-in-out
+    infinite;
+  will-change: transform;
+}
+
+.login-bg::after {
+  animation:
+    loginAmbientMove
+    15s
+    ease-in-out
+    infinite
+    reverse;
+  will-change: transform;
+}
+
+
+/* ============================================================
+   LOGIN SCREEN ENTRANCE
+   ============================================================ */
+
+@keyframes premiumFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+
+/* Logo */
+
+@keyframes premiumLogoIn {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(0, -12px, 0)
+      scale(0.96);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+    filter: blur(0);
+  }
+}
+
+.login-brand {
+  animation:
+    premiumLogoIn
+    700ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Scanner */
+
+@keyframes scannerReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.65em;
+    transform: translate3d(0, -3px, 0);
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: 0.46em;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.login-scanner {
+  animation:
+    scannerReveal
+    550ms
+    120ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Heading */
+
+.login-heading {
+  animation:
+    premiumFadeUp
+    550ms
+    180ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Info */
+
+.login-info-pill {
+  animation:
+    premiumFadeUp
+    450ms
+    300ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Form */
+
+.login-form {
+  animation:
+    premiumFadeUp
+    550ms
+    340ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* ============================================================
+   LOGIN FIELDS
+   ============================================================ */
+
+@keyframes fieldReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.login-input-group {
+  animation:
+    fieldReveal
+    420ms
+    var(--motion-ease)
+    both;
+}
+
+.login-input-group:nth-child(1) {
+  animation-delay: 390ms;
+}
+
+.login-input-group:nth-child(2) {
+  animation-delay: 450ms;
+}
+
+
+/* Focus */
+
+.login-field {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 220ms ease;
+}
+
+.login-field:focus-within {
+  transform: translate3d(0, -2px, 0);
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    0 0 0 3px rgba(124, 58, 237, 0.10),
+    0 8px 24px rgba(45, 40, 100, 0.05);
+}
+
+
+/* Icon */
+
+.login-field-icon {
+  transition:
+    color 220ms ease,
+    transform 260ms var(--motion-ease);
+}
+
+.login-field:focus-within .login-field-icon {
+  color: #5b21d6;
+  transform: scale(1.05);
+}
+
+
+/* ============================================================
+   PASSWORD EYE
+   ============================================================ */
+
+.login-password-toggle {
+  transition:
+    color 180ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 180ms ease;
+}
+
+.login-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+.login-password-toggle:active {
+  transform: scale(0.88);
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
+
+.login-forgot {
+  position: relative;
+
+  transition:
+    color 180ms ease,
+    transform 180ms var(--motion-ease);
+}
+
+.login-forgot::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 1px;
+
+  height: 1px;
+
+  background: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition:
+    transform 260ms var(--motion-ease);
+}
+
+.login-forgot:hover {
+  color: #4210b8;
+}
+
+.login-forgot:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ============================================================
+   LOGIN BUTTON
+   ============================================================ */
+
+.login-button {
+  position: relative;
+  overflow: hidden;
+
+  background-size: 200% 100%;
+
+  transition:
+    transform 220ms var(--motion-ease),
+    box-shadow 300ms ease,
+    opacity 180ms ease,
+    background-position 700ms ease;
+}
+
+
+/* Light sweep */
+
+.login-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: -100%;
+
+  width: 45%;
+
+  background:
+    linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+
+  transform: skewX(-18deg);
+
+  transition:
+    left 800ms var(--motion-ease);
+
+  pointer-events: none;
+}
+
+.login-button:hover {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 18px 38px rgba(82, 47, 225, 0.27);
+
+  background-position: 100% 50%;
+}
+
+.login-button:hover::before {
+  left: 150%;
+}
+
+.login-button:active {
+  transform:
+    translate3d(0, 0, 0)
+    scale(0.985);
+}
+
+
+/* Arrow */
+
+.login-button svg {
+  transition:
+    transform 260ms var(--motion-ease);
+}
+
+.login-button:hover svg {
+  transform: translate3d(5px, 0, 0);
+}
+
+
+/* ============================================================
+   LOGIN LOADING
+   ============================================================ */
+
+.login-spinner {
+  animation:
+    loginSpin
+    850ms
+    linear
+    infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   CREATE ACCOUNT
+   ============================================================ */
+
+.login-create-account {
+  animation:
+    premiumFadeUp
+    450ms
+    520ms
+    var(--motion-ease)
+    both;
+}
+
+.login-create-account button {
+  transition:
+    color 180ms ease,
+    transform 200ms var(--motion-ease);
+}
+
+.login-create-account button:hover {
+  color: #4210b8;
+  transform: translate3d(0, -1px, 0);
+}
+
+.login-create-account button:active {
+  transform: scale(0.97);
+}
+
+
+/* ============================================================
+   REGISTER
+   ============================================================ */
+
+@keyframes registerReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reg-back {
+  animation:
+    registerReveal
+    400ms
+    50ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-title {
+  animation:
+    registerReveal
+    450ms
+    100ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-subtitle {
+  animation:
+    registerReveal
+    450ms
+    150ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-steps {
+  animation:
+    registerReveal
+    450ms
+    200ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-form {
+  animation:
+    registerReveal
+    500ms
+    250ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Register fields */
+
+.reg-field {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease);
+}
+
+.reg-field:focus-within {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 0 0 3px rgba(91, 33, 214, 0.09),
+    0 8px 22px rgba(45, 40, 100, 0.05);
+}
+
+
+/* Register password eye */
+
+.reg-password-toggle {
+  transition:
+    color 180ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 180ms ease;
+}
+
+.reg-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+.reg-password-toggle:active {
+  transform: scale(0.88);
+}
+
+
+/* Register button */
+
+.reg-button {
+  position: relative;
+  overflow: hidden;
+
+  background-size: 200% 100%;
+
+  transition:
+    transform 220ms var(--motion-ease),
+    box-shadow 300ms ease,
+    opacity 180ms ease,
+    background-position 700ms ease;
+}
+
+.reg-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: -100%;
+
+  width: 45%;
+
+  background:
+    linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+
+  transform: skewX(-18deg);
+
+  transition:
+    left 800ms var(--motion-ease);
+
+  pointer-events: none;
+}
+
+.reg-button:hover {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 18px 34px rgba(82, 47, 225, 0.24);
+
+  background-position: 100% 50%;
+}
+
+.reg-button:hover::before {
+  left: 150%;
+}
+
+.reg-button:active {
+  transform:
+    translate3d(0, 0, 0)
+    scale(0.985);
+}
+
+
+/* ============================================================
+   OTP
+   ============================================================ */
+
+@keyframes otpDigitIn {
+  0% {
+    opacity: 0;
+    transform:
+      scale(0.72)
+      translate3d(0, 4px, 0);
+  }
+
+  60% {
+    opacity: 1;
+    transform:
+      scale(1.04)
+      translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      scale(1)
+      translate3d(0, 0, 0);
+  }
+}
+
+.otp-box-filled {
+  animation:
+    otpDigitIn
+    240ms
+    var(--motion-ease);
+}
+
+.otp-box {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 220ms ease;
+}
+
+.otp-box-active {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 0 0 3px rgba(91, 33, 214, 0.10),
+    0 8px 20px rgba(91, 33, 214, 0.06);
+}
+
+
+/* Resend */
+
+.otp-resend button {
+  transition:
+    color 180ms ease,
+    transform 200ms var(--motion-ease);
+}
+
+.otp-resend button:not(:disabled):hover {
+  color: #4210b8;
+  transform: translate3d(0, -1px, 0);
+}
+
+
+/* ============================================================
+   MESSAGES
+   ============================================================ */
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(0, -6px, 0)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+}
+
+[role="alert"],
+[role="status"] {
+  animation:
+    messageIn
+    320ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* ============================================================
+   STEP INDICATOR
+   ============================================================ */
+
+@keyframes stepPop {
+  0% {
+    transform: scale(0.92);
+  }
+
+  65% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.reg-steps span {
+  transition:
+    transform 280ms var(--motion-ease),
+    box-shadow 280ms ease,
+    background-color 280ms ease;
+}
+
+.reg-steps span.bg-blue-600 {
+  animation:
+    stepPop
+    360ms
+    var(--motion-ease);
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .login-bg::before,
+  .login-bg::after,
+  .login-brand,
+  .login-scanner,
+  .login-heading,
+  .login-info-pill,
+  .login-form,
+  .login-input-group,
+  .login-create-account,
+  .reg-back,
+  .reg-title,
+  .reg-subtitle,
+  .reg-steps,
+  .reg-form,
+  .otp-box-filled,
+  [role="alert"],
+  [role="status"] {
+    animation: none !important;
+  }
+
+  .login-field,
+  .login-button,
+  .reg-field,
+  .reg-button,
+  .otp-box,
+  .login-password-toggle,
+  .reg-password-toggle {
+    transition: none !important;
+  }
+}
+
+
+/* ============================================================
+   AUTH SCREEN TRANSITION
+   Motion/react controls the actual animation.
+   CSS only provides the full-screen transition stage.
+   ============================================================ */
+
+.auth-transition-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.auth-transition-layer {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  transform: translate3d(0, 0, 0);
+}
+
+
+/* ============================================================
+   iPHONE / MOBILE FULL-SCREEN
+   ============================================================ */
+
+@media (max-width: 639px) {
+  .auth-transition-shell,
+  .auth-transition-layer,
+  .login-screen,
+  .reg-screen {
+    width: 100%;
+    max-width: none;
+  }
+
+  .login-screen,
+  .reg-screen {
+    min-height: 100dvh;
+  }
+
+  .login-content,
+  .reg-content {
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* Small iPhones */
+@media (max-width: 374px) {
+  .login-content,
+  .reg-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-title {
+    font-size: 40px;
+  }
+
+  .login-info-pill {
+    font-size: 12px;
+    padding-left: 10px;
+    padding-right: 14px;
+  }
+}
+
+
+/* iPhone landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-content,
+  .reg-content {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .login-heading {
+    margin-top: 20px;
+  }
+
+  .login-form {
+    margin-top: 20px;
+  }
+}
+
+
+/* =========================================================
+   FULL-BLEED AUTH SCREEN — REMOVE OUTER BOUNDARY
+   ========================================================= */
+
+html,
+body,
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  background: #fcfbff !important;
+}
+
+.auth-root {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+
+  height: 100% !important;
+  min-height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  background: #fcfbff !important;
+}
+
+/* REMOVE the 1rem outer frame */
+.auth-inner {
+  display: flex !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Full width */
+.auth-center {
+  display: flex !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  justify-content: stretch !important;
+}
+
+/* REMOVE max-width: 420px */
+.auth-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Transition container */
+.auth-transition-shell {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  background: #fcfbff !important;
+}
+
+/* Transition layer */
+.auth-transition-layer {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #fcfbff !important;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Actual login page */
+.login-screen,
+.reg-screen {
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Keep your actual content spacing here */
+.login-content,
+.reg-content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  padding-left: max(20px, env(safe-area-inset-left)) !important;
+  padding-right: max(20px, env(safe-area-inset-right)) !important;
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .auth-root,
+  .auth-inner,
+  .auth-center,
+  .auth-wrap,
+  .auth-transition-shell,
+  .auth-transition-layer,
+  .login-screen,
+  .reg-screen {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+  }
+
+  .login-screen,
+  .reg-screen {
+    min-height: 100dvh !important;
+  }
+}
+
+
+/* ---------- Minimal Login Heading ---------- */
+
+.login-title {
+  margin: 0;
+  font-size: clamp(40px, 11vw, 50px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.login-title-dark {
+  color: #10285c;
+}
+
+.login-title-grad {
+  background: linear-gradient(
+    135deg,
+    #3421c7 0%,
+    #7624df 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #68738b;
+}
+
+
+.login-form {
+  margin-top: 12px;
+}
+
+.login-info-pill strong {
+  margin-left: 3px;
+  font-weight: 650;
+  color: #263fc7;
+}
+
+/* ---------- Heading ---------- */
+
+.login-heading {
+  margin-top: clamp(28px, 6vh, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: premiumFadeUp 550ms 180ms var(--motion-ease) both;
+}
+
+.login-title {
+  margin: 0;
+  font-size: clamp(44px, 12.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.login-title-dark {
+  color: #0f2457;
+}
+
+.login-title-grad {
+  display: inline-block;
+  padding-right: 0.04em;
+  background: linear-gradient(135deg, #2f23d4 0%, #8a22ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: #64718c;
+  animation: premiumFadeUp 450ms 300ms var(--motion-ease) both;
+}
+
+.login-info-pill strong {
+  font-weight: 700;
+  color: #2a35c9;
+}
+
+
+
+/* ---------- Login title (final) ---------- */
+
+.login-title {
+  margin: 0;
+  font-size: clamp(44px, 12.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0f2457 !important;
+}
+
+.login-title .login-title-dark {
+  color: #0f2457 !important;
+}
+
+.login-title .login-title-grad {
+  display: inline-block;
+  padding-right: 0.04em;
+  background: linear-gradient(135deg, #2f23d4 0%, #8a22ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+
+
+
+/* ============================================================
+   FORGOT PASSWORD
+   Minimal, focused recovery screen
+   ============================================================ */
+
+.forgot-password-screen {
+  width: 100%;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+
+  box-sizing: border-box;
+}
+
+.forgot-password-content {
+  width: 100%;
+  max-width: 420px;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+}
+
+/* Back */
+
+.forgot-password-back {
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0 0 42px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #171717;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.forgot-password-back:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+.forgot-password-back:active {
+  transform: scale(0.94);
+}
+
+/* Header */
+
+.forgot-password-header {
+  margin-bottom: 34px;
+}
+
+.forgot-password-header h1 {
+  margin: 0;
+
+  font-size: clamp(32px, 8vw, 42px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+
+  color: #171717;
+}
+
+.forgot-password-header p {
+  max-width: 360px;
+
+  margin: 14px 0 0;
+
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+
+  color: #777;
+
+  letter-spacing: -0.01em;
+}
+
+/* Form */
+
+.forgot-password-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Keep the existing RegField visual design.
+  Only control its spacing here.
+*/
+
+.forgot-password-form .reg-field {
+  width: 100%;
+}
+
+/* Error / success message spacing */
+
+.forgot-password-form [role="alert"],
+.forgot-password-form [role="status"] {
+  margin-top: 12px;
+}
+
+/* Primary button */
+
+.forgot-password-button {
+  width: 100%;
+  min-height: 56px;
+
+  margin-top: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 0;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #fff;
+
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.forgot-password-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.forgot-password-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.forgot-password-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* 
+   Use the same gradient already used by your
+   existing registration/login primary buttons.
+*/
+.forgot-password-button {
+  background: linear-gradient(
+    135deg,
+    #6d5dfc 0%,
+    #7657f6 100%
+  );
+
+  box-shadow:
+    0 8px 20px rgba(109, 93, 252, 0.18);
+}
+
+/* Footer */
+
+.forgot-password-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  margin-top: 28px;
+
+  font-size: 13px;
+  line-height: 1.4;
+
+  color: #888;
+}
+
+.forgot-password-footer button {
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  font: inherit;
+  font-weight: 600;
+
+  color: #6758e8;
+
+  cursor: pointer;
+
+  transition: color 160ms ease;
+}
+
+.forgot-password-footer button:hover {
+  color: #5143d0;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 639px) {
+
+  .forgot-password-screen {
+    align-items: flex-start;
+
+    padding-top:
+      max(28px, env(safe-area-inset-top));
+  }
+
+  .forgot-password-content {
+    max-width: 420px;
+  }
+
+  .forgot-password-back {
+    margin-bottom: 54px;
+  }
+
+  .forgot-password-header {
+    margin-bottom: 30px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 34px;
+  }
+
+  .forgot-password-header p {
+    max-width: 330px;
+
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .forgot-password-button {
+    min-height: 54px;
+    border-radius: 15px;
+  }
+
+  .forgot-password-footer {
+    margin-top: 24px;
+  }
+}
+
+/* ============================================================
+   VERY SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 374px) {
+
+  .forgot-password-screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .forgot-password-back {
+    margin-bottom: 42px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 31px;
+  }
+
+  .forgot-password-header p {
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .forgot-password-back,
+  .forgot-password-button,
+  .forgot-password-footer button {
+    transition: none !important;
+  }
+}
+
+
+/* Forgot password — cleaner email icon */
+.forgot-password-form .reg-field-icon {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin-left: 16px;
+
+  color: #8b8795;
+
+  stroke-width: 1.55;
+}
+
+/* Remove the old icon divider */
+.forgot-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Give the email text a little breathing room */
+.forgot-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+
+/* ============================================================
+   RESET PASSWORD — MINIMAL FIELD ICONS
+   ============================================================ */
+
+.reset-password-form .reg-field-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-left: 17px;
+
+  color: #8f8b98;
+  stroke-width: 1.5;
+}
+
+/* Remove the old vertical divider */
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Clean spacing between icon and password text */
+.reset-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+
+/* ============================================================
+   RESET PASSWORD
+   ============================================================ */
+
+.reset-password-screen {
+  width: 100%;
+}
+
+.reset-password-content {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   Password fields
+   ------------------------------------------------------------ */
+
+.reset-password-form {
+  margin-top: 28px;
+}
+
+.reset-password-field-group {
+  width: 100%;
+}
+
+.reset-password-field-group + .reset-password-field-group {
+  margin-top: 16px;
+}
+
+/* Same minimal icon treatment as Forgot Password */
+
+.reset-password-form .reg-field-icon {
+  flex: 0 0 auto;
+
+  width: 18px;
+  height: 18px;
+
+  margin-left: 17px;
+
+  color: #8f8b98;
+  stroke-width: 1.5;
+}
+
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+.reset-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+/* ------------------------------------------------------------
+   Password visibility button
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-password-toggle {
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  margin-right: 4px;
+
+  color: #96919e;
+
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #5b21d6;
+}
+
+.reset-password-form .reg-password-toggle:active {
+  transform: scale(0.92);
+}
+
+/* ------------------------------------------------------------
+   Password strength
+   ------------------------------------------------------------ */
+
+.reset-password-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 9px;
+  padding: 0 2px;
+}
+
+.reset-password-strength-bars {
+  flex: 1;
+
+  display: flex;
+  gap: 4px;
+}
+
+.reset-password-strength-bars span {
+  flex: 1;
+
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #e8e7eb;
+
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.reset-password-strength-bars span.active {
+  transform: scaleY(1.15);
+}
+
+.reset-password-strength-label {
+  min-width: 58px;
+
+  font-size: 11.5px;
+  line-height: 1;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  color: #8b8792;
+}
+
+/* ------------------------------------------------------------
+   Password match
+   ------------------------------------------------------------ */
+
+.reset-password-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 8px;
+  padding-left: 3px;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.reset-password-match.success {
+  color: #059669;
+}
+
+.reset-password-match.error {
+  color: #dc2626;
+}
+
+/* ------------------------------------------------------------
+   Button
+   ------------------------------------------------------------ */
+
+.reset-password-button {
+  margin-top: 26px;
+}
+
+/* ------------------------------------------------------------
+   Bottom sign-in
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-signin {
+  margin-top: 22px;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 639px) {
+
+  .reset-password-content {
+    max-width: 400px;
+  }
+
+  .reset-password-form {
+    margin-top: 26px;
+  }
+
+  .reset-password-field-group + .reset-password-field-group {
+    margin-top: 14px;
+  }
+
+  .reset-password-button {
+    margin-top: 24px;
+  }
+}
+
+/* ============================================================
+   RESET PASSWORD
+   ============================================================ */
+
+.reset-password-screen {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  padding:
+    max(44px, calc(env(safe-area-inset-top) + 18px))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.reset-password-content {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+
+.reset-password-header {
+  text-align: left;
+}
+
+.reset-password-title {
+  margin: 0;
+
+  font-size: clamp(30px, 8vw, 34px);
+  line-height: 1.08;
+
+  font-weight: 700;
+  letter-spacing: -0.035em;
+
+  color: #111827;
+}
+
+.reset-password-subtitle {
+  max-width: 340px;
+
+  margin: 11px 0 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #7b7a84;
+}
+
+/* ------------------------------------------------------------
+   Form
+   ------------------------------------------------------------ */
+
+.reset-password-form {
+  width: 100%;
+  margin-top: 26px;
+}
+
+.reset-password-field-group {
+  width: 100%;
+}
+
+.reset-password-field-group
+  + .reset-password-field-group {
+  margin-top: 13px;
+}
+
+/* ------------------------------------------------------------
+   Password fields
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-field {
+  width: 100%;
+  min-height: 62px;
+
+  box-sizing: border-box;
+}
+
+/* Lock icon */
+
+.reset-password-form .reg-field-icon {
+  width: 18px;
+  height: 18px;
+
+  margin-left: 17px;
+
+  color: #92909a;
+
+  stroke-width: 1.6;
+}
+
+/* No divider between icon and input */
+
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Input */
+
+.reset-password-form .reg-field input {
+  padding-left: 10px;
+
+  font-size: 16px;
+}
+
+/* Eye button */
+
+.reset-password-form .reg-password-toggle {
+  width: 44px;
+  height: 44px;
+
+  margin-right: 3px;
+
+  color: #96939d;
+
+  transition:
+    color 160ms ease,
+    transform 120ms ease;
+}
+
+.reset-password-form .reg-password-toggle:active {
+  transform: scale(0.94);
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #6846e8;
+}
+
+/* ------------------------------------------------------------
+   Password strength
+   ------------------------------------------------------------ */
+
+.reset-password-strength {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.reset-password-strength-bars {
+  flex: 1;
+
+  display: flex;
+  gap: 4px;
+}
+
+.reset-password-strength-bars span {
+  flex: 1;
+
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: #e7e6eb;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.reset-password-strength-bars span.active {
+  transform: scaleY(1.15);
+}
+
+.reset-password-strength-label {
+  min-width: 55px;
+
+  font-size: 11px;
+  line-height: 1;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  color: #85828d;
+}
+
+/* ------------------------------------------------------------
+   Password match
+   ------------------------------------------------------------ */
+
+.reset-password-match {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 7px;
+  padding-left: 3px;
+
+  font-size: 11.5px;
+  line-height: 1.4;
+
+  font-weight: 500;
+}
+
+.reset-password-match.success {
+  color: #059669;
+}
+
+.reset-password-match.error {
+  color: #dc2626;
+}
+
+/* ------------------------------------------------------------
+   Button
+   ------------------------------------------------------------ */
+
+.reset-password-button {
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 23px;
+
+  border-radius: 15px;
+
+  transition:
+    opacity 180ms ease,
+    transform 120ms ease,
+    filter 180ms ease;
+}
+
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.reset-password-button:disabled {
+  opacity: 0.48;
+
+  filter: saturate(0.55);
+
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+
+.reset-password-footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 19px;
+}
+
+.reset-password-footer button {
+  padding: 6px 10px;
+
+  border: 0;
+  background: transparent;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #5b2acb;
+
+  cursor: pointer;
+}
+
+.reset-password-footer button:active {
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------
+   Messages
+   ------------------------------------------------------------ */
+
+.reset-password-form > .auth-message,
+.reset-password-form > .success-message,
+.reset-password-form > .error-message {
+  margin-top: 12px;
+}
+
+
+/* ============================================================
+   SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 390px) {
+
+  .reset-password-screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .reset-password-title {
+    font-size: 29px;
+  }
+
+  .reset-password-subtitle {
+    font-size: 13.5px;
+  }
+
+  .reset-password-form {
+    margin-top: 23px;
+  }
+
+  .reset-password-form .reg-field {
+    min-height: 60px;
+  }
+}
+
+
+/* ============================================================
+   RESET PASSWORD BUTTON — FINAL
+   ============================================================ */
+
+.reset-password-button {
+  width: 100%;
+  height: 58px;
+
+  margin-top: 24px;
+  padding: 0 20px;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  position: relative;
+
+  border: 0;
+  border-radius: 16px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  /* Keep your existing button gradient */
+}
+
+/* IMPORTANT:
+   Override old .reg-button svg positioning */
+.reset-password-button svg {
+  position: static !important;
+
+  width: 19px;
+  height: 19px;
+
+  flex: 0 0 auto;
+
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* Disabled state */
+
+.reset-password-button:disabled {
+  opacity: 1 !important;
+
+  cursor: not-allowed;
+
+  filter: saturate(0.35);
+
+  background: linear-gradient(
+    135deg,
+    #d9d9df,
+    #cfcfd6
+  ) !important;
+
+  color: #ffffff !important;
+}
+
+.reset-password-button:disabled svg {
+  opacity: 0.9;
+}
+
+/* Active */
+
+.reset-password-button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+
+
+
+
+/* ============================================================
+   LOGIN — CLEAN / PROFESSIONAL RESTYLE (visual only, no layout changes)
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Background: calm, no blobs, no drifting animation ---------- */
+.login-bg::before,
+.login-bg::after {
+  display: none;
+}
+
+.login-bg {
+  background: radial-gradient(
+    ellipse 90% 40% at 50% 0%,
+    rgba(91, 33, 214, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+.login-screen {
+  background: #fcfbff;
+}
+
+/* ---------- Brand ---------- */
+.login-scanner {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* ---------- Info line ---------- */
+.login-info-pill {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.login-info-pill strong {
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+/* ---------- Fields: same language as your Register screen ---------- */
+.login-field {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-field:focus-within {
+  transform: none;
+  background: #ffffff;
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.login-field-invalid,
+.login-field-invalid:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* Icon: smaller, quieter, no divider */
+.login-field-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-left: 18px;
+  color: #9ca3af;
+  stroke-width: 1.6;
+}
+
+.login-field:focus-within .login-field-icon {
+  color: #5b21d6;
+  transform: none;
+}
+
+.login-field-divider {
+  display: none;
+}
+
+/* Text: neutral dark, light grey placeholder (was dark navy, looked "filled") */
+.login-field input {
+  padding: 0 14px 0 12px;
+  font-weight: 400;
+  color: #111827;
+}
+
+.login-field input::placeholder {
+  color: #9ca3af;
+}
+
+.login-field input:-webkit-autofill,
+.login-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+}
+
+/* Eye button */
+.login-password-toggle {
+  color: #9ca3af;
+  margin-right: 6px;
+}
+
+.login-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+/* ---------- Forgot password ---------- */
+.login-forgot-wrapper {
+  padding-right: 2px;
+}
+
+.login-forgot {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.login-forgot::after {
+  display: none;               /* remove animated underline */
+}
+
+.login-forgot:hover {
+  color: #4318a8;
+}
+
+/* ---------- Primary button ---------- */
+.login-button {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  font-size: 17px;
+  font-weight: 600;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.login-button::before {
+  display: none;               /* remove light sweep */
+}
+
+.login-button:hover:not(:disabled) {
+  transform: none;
+  background-position: 0 0;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.login-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+}
+
+.login-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login-button:hover svg {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* ---------- Create account ---------- */
+.login-create-account {
+  font-size: 14px;
+  color: #6b7280;
+  gap: 6px;
+}
+
+.login-create-account button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.login-create-account button:hover {
+  color: #4318a8;
+  transform: none;
+}
+
+
+
+
+/* ============================================================
+   RESET PASSWORD — CLEAN / PROFESSIONAL RESTYLE (visual only)
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Page background: same calm tone as Login ---------- */
+.reset-password-screen {
+  background: #fcfbff;
+}
+
+/* ---------- Header ---------- */
+.reset-password-title {
+  color: #111827;
+  font-weight: 700;
+}
+
+.reset-password-subtitle {
+  color: #6b7280;
+}
+
+/* ---------- Fields: same language as Login / Register ---------- */
+.reset-password-form .reg-field {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset-password-form .reg-field:focus-within {
+  transform: none;
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.reset-password-form .reg-field-invalid,
+.reset-password-form .reg-field-invalid:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* Icon: quiet grey, turns purple on focus */
+.reset-password-form .reg-field-icon {
+  color: #9ca3af;
+  transition: color 0.2s ease;
+}
+
+.reset-password-form .reg-field:focus-within .reg-field-icon {
+  color: #5b21d6;
+}
+
+/* Text */
+.reset-password-form .reg-field input {
+  font-weight: 400;
+  color: #111827;
+}
+
+.reset-password-form .reg-field input::placeholder {
+  color: #9ca3af;
+}
+
+.reset-password-form .reg-field input:-webkit-autofill,
+.reset-password-form .reg-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+}
+
+/* Eye button */
+.reset-password-form .reg-password-toggle {
+  color: #9ca3af;
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+/* ---------- Strength meter ---------- */
+.reset-password-strength-bars span {
+  height: 4px;
+  background: #e5e7eb;
+}
+
+.reset-password-strength-bars span.active {
+  transform: none;
+}
+
+.reset-password-strength-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Match message ---------- */
+.reset-password-match {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* ---------- Primary button (same as Login) ---------- */
+.reset-password-button {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.reset-password-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Disabled: soft tint instead of a flat grey block */
+.reset-password-button:disabled {
+  background: #e9e7f5 !important;
+  color: #8b87a8 !important;
+  filter: none;
+  box-shadow: none;
+  opacity: 1 !important;
+}
+
+.reset-password-button:disabled svg {
+  opacity: 1;
+}
+
+/* ---------- Back to sign in ---------- */
+.reset-password-footer button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.reset-password-footer button:hover {
+  color: #4318a8;
+}
+
+
+/* ============================================================
+   RESET PASSWORD — MATCH REGISTER / LOGIN FEEL
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Page frame: same as .reg-screen / .reg-content ---------- */
+.reset-password-screen {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+}
+
+.reset-password-content {
+  max-width: 400px;
+}
+
+/* ---------- Header: same sizes as Register ---------- */
+.reset-password-header {
+  margin-top: 0;
+}
+
+.reset-password-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.reset-password-subtitle {
+  max-width: none;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* ---------- Form spacing: same rhythm as Register ---------- */
+.reset-password-form {
+  margin-top: 24px;
+}
+
+.reset-password-field-group + .reset-password-field-group {
+  margin-top: 12px;
+}
+
+/* ---------- Fields: same height as Register / Login ---------- */
+.reset-password-form .reg-field {
+  height: 52px;
+  min-height: 52px;
+}
+
+.reset-password-form .reg-field-icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 16px;
+}
+
+.reset-password-form .reg-field input {
+  padding-left: 12px;
+}
+
+/* ---------- Button: same size as Register's ---------- */
+.reset-password-button {
+  height: 54px;
+  min-height: 54px;
+  margin-top: 28px;
+  font-size: 16px;
+}
+
+/* ---------- Footer ---------- */
+.reset-password-footer {
+  margin-top: 20px;
+}
+
+/* ---------- Entrance animation: same as Register ---------- */
+.reset-password-header {
+  animation: registerReveal 450ms 100ms var(--motion-ease) both;
+}
+
+.reset-password-form {
+  animation: registerReveal 500ms 200ms var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reset-password-header,
+  .reset-password-form {
+    animation: none !important;
+  }
+}
+
+
+/* ============================================================
+   PRIMARY BUTTONS — ONE CONSISTENT STYLE
+   Login · Register · OTP · Forgot · Reset
+   Paste at the very END of Login.css
+   ============================================================ */
+
+.login-button,
+.reg-button,
+.forgot-password-button,
+.reset-password-button {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Remove the shine sweep */
+.reg-button::before {
+  display: none;
+}
+
+/* Hover / press */
+.reg-button:hover:not(:disabled),
+.forgot-password-button:hover:not(:disabled),
+.reset-password-button:hover:not(:disabled) {
+  transform: none;
+  background-position: 0 0;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.reg-button:active:not(:disabled),
+.forgot-password-button:active:not(:disabled),
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Arrow / check icon: same size, no sliding */
+.reg-button svg,
+.forgot-password-button svg,
+.reset-password-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.reg-button:hover svg {
+  transform: none;
+}
+
+/* Disabled (empty form): soft tint, readable text.
+   While loading (aria-busy) the button keeps its gradient + spinner. */
+.reg-button:disabled:not([aria-busy="true"]),
+.forgot-password-button:disabled:not([aria-busy="true"]),
+.reset-password-button:disabled:not([aria-busy="true"]) {
+  background: #e9e7f5 !important;
+  color: #8b87a8 !important;
+  box-shadow: none;
+  filter: none;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+.reg-button[aria-busy="true"]:disabled,
+.forgot-password-button[aria-busy="true"]:disabled,
+.reset-password-button[aria-busy="true"]:disabled {
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%) !important;
+  color: #ffffff !important;
+  opacity: 0.85 !important;
+  filter: none;
+  cursor: default;
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD — TABLET / iPAD
+   Matches the clean centered layout
+   ============================================================ */
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  .forgot-password-screen {
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-top: max(32px, env(safe-area-inset-top));
+    padding-right: max(32px, env(safe-area-inset-right));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    padding-left: max(32px, env(safe-area-inset-left));
+  }
+
+  .forgot-password-content {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Back arrow */
+  .forgot-password-back {
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 42px;
+
+    border-radius: 12px;
+  }
+
+  /* Heading */
+  .forgot-password-header {
+    margin-bottom: 34px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .forgot-password-header p {
+    max-width: 360px;
+
+    margin-top: 14px;
+
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Input */
+  .forgot-password-form .reg-field {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .forgot-password-form .reg-field input {
+    font-size: 15px;
+  }
+
+  /* Button */
+  .forgot-password-button {
+    width: 100%;
+    min-height: 56px;
+
+    margin-top: 16px;
+
+    border-radius: 16px;
+
+    font-size: 15px;
+  }
+
+  /* Footer */
+  .forgot-password-footer {
+    margin-top: 28px;
+
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   FULL-SCREEN EDGE / WHITE BORDER FIX
+   ============================================================ */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+.auth-root {
+  width: 100vw;
+  min-width: 100vw;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.auth-inner {
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.auth-center {
+  width: 100%;
+  min-width: 100%;
+}
+
+.auth-wrap {
+  width: 100%;
+  max-width: none;
+}
+
+/* Don't let the transition expose the parent background */
+.auth-transition-shell {
+  width: 100%;
+  min-width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.auth-transition-layer {
+  width: 100%;
+  min-width: 100%;
+  background: #ffffff;
+}
+
+/* Full-screen screens */
+.login-screen,
+.reg-screen {
+  width: 100%;
+  min-width: 100%;
+}
+
+/* Prevent tiny sub-pixel gaps during Motion animation */
+.auth-transition-layer {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+
+.login-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;                  /* scrolls when the keyboard opens */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: linear-gradient(180deg, #fcfbff 0%, #ffffff 58%, #fbfaff 100%);
+}
+
+/* ---------- Background: two soft blobs + faint glow ---------- */
+
+.login-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 24%,
+    rgba(238, 230, 255, 0.75) 0%,
+    transparent 55%
+  );
+}
+
+.login-bg::before,
+.login-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+}
+
+.login-bg::before {
+  width: 360px;
+  height: 260px;
+  top: -110px;
+  right: -140px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 120, 255, 0.34) 0%,
+    rgba(150, 140, 255, 0.18) 50%,
+    rgba(95, 205, 255, 0.16) 72%,
+    transparent 80%
+  );
+}
+
+.login-bg::after {
+  width: 320px;
+  height: 230px;
+  bottom: -130px;
+  left: -150px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(205, 135, 255, 0.3) 0%,
+    rgba(160, 150, 255, 0.16) 50%,
+    rgba(85, 210, 255, 0.14) 74%,
+    transparent 82%
+  );
+}
+
+/* ---------- Content ---------- */
+
+.login-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 420px;
+
+  min-height: 100%;
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding-top: max(28px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- Brand ---------- */
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-logo {
+  width: clamp(170px, 58vw, 240px);
+  height: auto;
+  display: block;
+}
+
+.login-scanner {
+  margin-top: -20px;
+  padding-left: 0.46em;              /* offsets the trailing letter-spacing */
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.46em;
+  line-height: 1;
+  color: #172d5e;
+}
+
+/* ---------- Heading ---------- */
+
+.login-heading {
+  margin-top: clamp(24px, 5.5vh, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title {
+  margin: 0;
+  font-size: clamp(42px, 13vw, 54px);
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.login-title-dark {
+  color: #0f2457;
+}
+
+.login-title-grad {
+  background: linear-gradient(90deg, #2a1fd6 0%, #9b1cf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: -50px;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  color: #68738b;
+}
+
+.login-info-pill strong {
+  margin-left: 3px;
+  font-weight: 650;
+  color: #293fce;
+}
+
+.login-info-pill strong {
+  color: #1724bc;
+  font-weight: 700;
+}
+
+/* ---------- Form ---------- */
+
+.login-form {
+  margin-top: clamp(24px, 5vh, 44px);
+}
+
+.login-input-group + .login-input-group {
+  margin-top: 14px;
+}
+
+.login-field {
+  position: relative;
+  height: 58px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #dfe3f5;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 16px rgba(45, 40, 100, 0.04);
+  overflow: hidden;                  /* clips anything inside to the pill */
+  isolation: isolate;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-field:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.login-field-invalid {
+  border-color: #dc2626;
+}
+
+.login-field-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-left: 22px;
+  color: #12366f;
+}
+
+.login-field-divider {
+  flex: 0 0 1.5px;
+  width: 1.5px;
+  height: 28px;
+  margin: 0 4px 0 16px;
+  background: #e6e8f4;
+  border-radius: 2px;
+}
+
+.login-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;                   /* 16px prevents iOS zoom on focus */
+  font-weight: 450;
+  color: #152f63;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.login-field input::placeholder {
+  color: #19396f;
+  opacity: 1;
+}
+
+/* iOS autofill / password-manager highlight */
+.login-field input:-webkit-autofill,
+.login-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #152f63;
+  caret-color: #152f63;
+}
+
+.login-password-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #173a76;
+  cursor: pointer;
+}
+
+/* ---------- Forgot ---------- */
+
+.login-forgot-wrapper {
+  margin-top: 12px;
+  padding-right: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login-forgot {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5d12ed;
+  cursor: pointer;
+}
+
+/* ---------- Login button ---------- */
+
+.login-button {
+  width: 100%;
+  height: 62px;
+  margin-top: clamp(14px, 3vh, 26px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    100deg,
+    #10d3e6 0%,
+    #087ee9 38%,
+    #4226f3 68%,
+    #b80cff 100%
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(82, 47, 225, 0.22);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.login-button:active {
+  transform: scale(0.99);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.login-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Create account ---------- */
+
+.login-create-account {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14.5px;
+  color: #687894;
+}
+
+.login-create-account button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  color: #5914df;
+  cursor: pointer;
+}
+
+/* ---------- Short / narrow phones ---------- */
+
+@media (max-height: 700px) {
+  .login-logo { width: 150px; }
+  .login-field { height: 52px; }
+  .login-button { height: 54px; }
+}
+
+@media (max-width: 360px) {
+  .login-info-pill { font-size: 12px; }
+}
+
+
+/* ============================================================
+   REGISTER — CLEAN / MINIMAL
+   ============================================================ */
+
+.reg-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  z-index: 5;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: #ffffff;
+}
+
+.reg-content {
+  width: 100%;
+  max-width: 400px;
+
+  min-height: 100%;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+}
+
+/* ---------- Header ---------- */
+
+.reg-back {
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #111827;
+  cursor: pointer;
+}
+
+.reg-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.reg-subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.reg-steps {
+  margin-top: 20px;
+}
+
+/* ---------- Form ---------- */
+
+.reg-form {
+  margin-top: 24px;
+}
+
+.reg-group {
+  margin-top: 12px;
+}
+
+.reg-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Field ---------- */
+
+.reg-field {
+  height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reg-field:focus-within {
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.reg-field-invalid {
+  border-color: #dc2626;
+}
+
+.reg-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;                   /* stops iOS zoom on focus */
+  color: #111827;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.reg-field input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.reg-field input:-webkit-autofill,
+.reg-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+}
+
+.reg-password-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+/* ---------- Strength (one bar + one line) ---------- */
+
+.reg-strength {
+  margin-top: 10px;
+}
+
+.reg-strength-bars {
+  display: flex;
+  gap: 4px;
+}
+
+.reg-strength-bars span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #e5e7eb;               /* filled bars get an inline color from JSX */
+  transition: background-color 0.3s ease;
+}
+
+.reg-strength-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.reg-strength-hint span {
+  font-weight: 600;
+}
+
+/* ---------- Button ---------- */
+
+.reg-button {
+  width: 100%;
+  height: 54px;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    100deg,
+    #10d3e6 0%,
+    #087ee9 38%,
+    #4226f3 68%,
+    #b80cff 100%
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.reg-button:active {
+  transform: scale(0.99);
+}
+
+.reg-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.reg-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: reg-spin 0.7s linear infinite;
+}
+
+@keyframes reg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Footer ---------- */
+
+.reg-signin {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.reg-signin button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   OTP — CLEAN / MINIMAL
+   ============================================================ */
+
+.otp-email {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-all;
+}
+
+.otp-wrap {
+  margin-top: 28px;
+}
+
+/* The six visible boxes (the real input is hidden on top of them) */
+.otp-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otp-box-active {
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.otp-box-filled {
+  border-color: #c4b5fd;
+}
+
+.otp-box-error {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* ---------- Resend ---------- */
+
+.otp-resend {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.otp-resend button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+  cursor: pointer;
+}
+
+.otp-resend button:disabled {
+  color: #9ca3af;
+  cursor: default;
+}
+
+.otp-note {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9ca3af;
+}
+
+
+/* ============================================================
+   PREMIUM MOTION SYSTEM
+   Animation only — design/layout unchanged
+   ============================================================ */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ============================================================
+   AMBIENT BACKGROUND
+   ============================================================ */
+
+@keyframes loginAmbientMove {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.login-bg::before {
+  animation:
+    loginAmbientMove
+    12s
+    ease-in-out
+    infinite;
+  will-change: transform;
+}
+
+.login-bg::after {
+  animation:
+    loginAmbientMove
+    15s
+    ease-in-out
+    infinite
+    reverse;
+  will-change: transform;
+}
+
+
+/* ============================================================
+   LOGIN SCREEN ENTRANCE
+   ============================================================ */
+
+@keyframes premiumFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+
+/* Logo */
+
+@keyframes premiumLogoIn {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(0, -12px, 0)
+      scale(0.96);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+    filter: blur(0);
+  }
+}
+
+.login-brand {
+  animation:
+    premiumLogoIn
+    700ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Scanner */
+
+@keyframes scannerReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.65em;
+    transform: translate3d(0, -3px, 0);
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: 0.46em;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.login-scanner {
+  animation:
+    scannerReveal
+    550ms
+    120ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Heading */
+
+.login-heading {
+  animation:
+    premiumFadeUp
+    550ms
+    180ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Info */
+
+.login-info-pill {
+  animation:
+    premiumFadeUp
+    450ms
+    300ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Form */
+
+.login-form {
+  animation:
+    premiumFadeUp
+    550ms
+    340ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* ============================================================
+   LOGIN FIELDS
+   ============================================================ */
+
+@keyframes fieldReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.login-input-group {
+  animation:
+    fieldReveal
+    420ms
+    var(--motion-ease)
+    both;
+}
+
+.login-input-group:nth-child(1) {
+  animation-delay: 390ms;
+}
+
+.login-input-group:nth-child(2) {
+  animation-delay: 450ms;
+}
+
+
+/* Focus */
+
+.login-field {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 220ms ease;
+}
+
+.login-field:focus-within {
+  transform: translate3d(0, -2px, 0);
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    0 0 0 3px rgba(124, 58, 237, 0.10),
+    0 8px 24px rgba(45, 40, 100, 0.05);
+}
+
+
+/* Icon */
+
+.login-field-icon {
+  transition:
+    color 220ms ease,
+    transform 260ms var(--motion-ease);
+}
+
+.login-field:focus-within .login-field-icon {
+  color: #5b21d6;
+  transform: scale(1.05);
+}
+
+
+/* ============================================================
+   PASSWORD EYE
+   ============================================================ */
+
+.login-password-toggle {
+  transition:
+    color 180ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 180ms ease;
+}
+
+.login-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+.login-password-toggle:active {
+  transform: scale(0.88);
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
+
+.login-forgot {
+  position: relative;
+
+  transition:
+    color 180ms ease,
+    transform 180ms var(--motion-ease);
+}
+
+.login-forgot::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 1px;
+
+  height: 1px;
+
+  background: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition:
+    transform 260ms var(--motion-ease);
+}
+
+.login-forgot:hover {
+  color: #4210b8;
+}
+
+.login-forgot:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ============================================================
+   LOGIN BUTTON
+   ============================================================ */
+
+.login-button {
+  position: relative;
+  overflow: hidden;
+
+  background-size: 200% 100%;
+
+  transition:
+    transform 220ms var(--motion-ease),
+    box-shadow 300ms ease,
+    opacity 180ms ease,
+    background-position 700ms ease;
+}
+
+
+/* Light sweep */
+
+.login-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: -100%;
+
+  width: 45%;
+
+  background:
+    linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+
+  transform: skewX(-18deg);
+
+  transition:
+    left 800ms var(--motion-ease);
+
+  pointer-events: none;
+}
+
+.login-button:hover {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 18px 38px rgba(82, 47, 225, 0.27);
+
+  background-position: 100% 50%;
+}
+
+.login-button:hover::before {
+  left: 150%;
+}
+
+.login-button:active {
+  transform:
+    translate3d(0, 0, 0)
+    scale(0.985);
+}
+
+
+/* Arrow */
+
+.login-button svg {
+  transition:
+    transform 260ms var(--motion-ease);
+}
+
+.login-button:hover svg {
+  transform: translate3d(5px, 0, 0);
+}
+
+
+/* ============================================================
+   LOGIN LOADING
+   ============================================================ */
+
+.login-spinner {
+  animation:
+    loginSpin
+    850ms
+    linear
+    infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   CREATE ACCOUNT
+   ============================================================ */
+
+.login-create-account {
+  animation:
+    premiumFadeUp
+    450ms
+    520ms
+    var(--motion-ease)
+    both;
+}
+
+.login-create-account button {
+  transition:
+    color 180ms ease,
+    transform 200ms var(--motion-ease);
+}
+
+.login-create-account button:hover {
+  color: #4210b8;
+  transform: translate3d(0, -1px, 0);
+}
+
+.login-create-account button:active {
+  transform: scale(0.97);
+}
+
+
+/* ============================================================
+   REGISTER
+   ============================================================ */
+
+@keyframes registerReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reg-back {
+  animation:
+    registerReveal
+    400ms
+    50ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-title {
+  animation:
+    registerReveal
+    450ms
+    100ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-subtitle {
+  animation:
+    registerReveal
+    450ms
+    150ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-steps {
+  animation:
+    registerReveal
+    450ms
+    200ms
+    var(--motion-ease)
+    both;
+}
+
+.reg-form {
+  animation:
+    registerReveal
+    500ms
+    250ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* Register fields */
+
+.reg-field {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease);
+}
+
+.reg-field:focus-within {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 0 0 3px rgba(91, 33, 214, 0.09),
+    0 8px 22px rgba(45, 40, 100, 0.05);
+}
+
+
+/* Register password eye */
+
+.reg-password-toggle {
+  transition:
+    color 180ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 180ms ease;
+}
+
+.reg-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+.reg-password-toggle:active {
+  transform: scale(0.88);
+}
+
+
+/* Register button */
+
+.reg-button {
+  position: relative;
+  overflow: hidden;
+
+  background-size: 200% 100%;
+
+  transition:
+    transform 220ms var(--motion-ease),
+    box-shadow 300ms ease,
+    opacity 180ms ease,
+    background-position 700ms ease;
+}
+
+.reg-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: -100%;
+
+  width: 45%;
+
+  background:
+    linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+
+  transform: skewX(-18deg);
+
+  transition:
+    left 800ms var(--motion-ease);
+
+  pointer-events: none;
+}
+
+.reg-button:hover {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 18px 34px rgba(82, 47, 225, 0.24);
+
+  background-position: 100% 50%;
+}
+
+.reg-button:hover::before {
+  left: 150%;
+}
+
+.reg-button:active {
+  transform:
+    translate3d(0, 0, 0)
+    scale(0.985);
+}
+
+
+/* ============================================================
+   OTP
+   ============================================================ */
+
+@keyframes otpDigitIn {
+  0% {
+    opacity: 0;
+    transform:
+      scale(0.72)
+      translate3d(0, 4px, 0);
+  }
+
+  60% {
+    opacity: 1;
+    transform:
+      scale(1.04)
+      translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      scale(1)
+      translate3d(0, 0, 0);
+  }
+}
+
+.otp-box-filled {
+  animation:
+    otpDigitIn
+    240ms
+    var(--motion-ease);
+}
+
+.otp-box {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms var(--motion-ease),
+    background-color 220ms ease;
+}
+
+.otp-box-active {
+  transform: translate3d(0, -2px, 0);
+
+  box-shadow:
+    0 0 0 3px rgba(91, 33, 214, 0.10),
+    0 8px 20px rgba(91, 33, 214, 0.06);
+}
+
+
+/* Resend */
+
+.otp-resend button {
+  transition:
+    color 180ms ease,
+    transform 200ms var(--motion-ease);
+}
+
+.otp-resend button:not(:disabled):hover {
+  color: #4210b8;
+  transform: translate3d(0, -1px, 0);
+}
+
+
+/* ============================================================
+   MESSAGES
+   ============================================================ */
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(0, -6px, 0)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+}
+
+[role="alert"],
+[role="status"] {
+  animation:
+    messageIn
+    320ms
+    var(--motion-ease)
+    both;
+}
+
+
+/* ============================================================
+   STEP INDICATOR
+   ============================================================ */
+
+@keyframes stepPop {
+  0% {
+    transform: scale(0.92);
+  }
+
+  65% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.reg-steps span {
+  transition:
+    transform 280ms var(--motion-ease),
+    box-shadow 280ms ease,
+    background-color 280ms ease;
+}
+
+.reg-steps span.bg-blue-600 {
+  animation:
+    stepPop
+    360ms
+    var(--motion-ease);
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .login-bg::before,
+  .login-bg::after,
+  .login-brand,
+  .login-scanner,
+  .login-heading,
+  .login-info-pill,
+  .login-form,
+  .login-input-group,
+  .login-create-account,
+  .reg-back,
+  .reg-title,
+  .reg-subtitle,
+  .reg-steps,
+  .reg-form,
+  .otp-box-filled,
+  [role="alert"],
+  [role="status"] {
+    animation: none !important;
+  }
+
+  .login-field,
+  .login-button,
+  .reg-field,
+  .reg-button,
+  .otp-box,
+  .login-password-toggle,
+  .reg-password-toggle {
+    transition: none !important;
+  }
+}
+
+
+/* ============================================================
+   AUTH SCREEN TRANSITION
+   Motion/react controls the actual animation.
+   CSS only provides the full-screen transition stage.
+   ============================================================ */
+
+.auth-transition-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.auth-transition-layer {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  min-height: 100dvh;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  transform: translate3d(0, 0, 0);
+}
+
+
+/* ============================================================
+   iPHONE / MOBILE FULL-SCREEN
+   ============================================================ */
+
+@media (max-width: 639px) {
+  .auth-transition-shell,
+  .auth-transition-layer,
+  .login-screen,
+  .reg-screen {
+    width: 100%;
+    max-width: none;
+  }
+
+  .login-screen,
+  .reg-screen {
+    min-height: 100dvh;
+  }
+
+  .login-content,
+  .reg-content {
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* Small iPhones */
+@media (max-width: 374px) {
+  .login-content,
+  .reg-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-title {
+    font-size: 40px;
+  }
+
+  .login-info-pill {
+    font-size: 12px;
+    padding-left: 10px;
+    padding-right: 14px;
+  }
+}
+
+
+/* iPhone landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-content,
+  .reg-content {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .login-heading {
+    margin-top: 20px;
+  }
+
+  .login-form {
+    margin-top: 20px;
+  }
+}
+
+
+/* =========================================================
+   FULL-BLEED AUTH SCREEN — REMOVE OUTER BOUNDARY
+   ========================================================= */
+
+html,
+body,
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  background: #fcfbff !important;
+}
+
+/* Main auth viewport */
+.auth-root {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+
+  background: #fcfbff !important;
+}
+
+/* REMOVE the 1rem outer frame */
+.auth-inner {
+  display: flex !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Full width */
+.auth-center {
+  display: flex !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  justify-content: stretch !important;
+}
+
+/* REMOVE max-width: 420px */
+.auth-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Transition container */
+.auth-transition-shell {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  background: #fcfbff !important;
+}
+
+/* Transition layer */
+.auth-transition-layer {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #fcfbff !important;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Actual login page */
+.login-screen,
+.reg-screen {
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Keep your actual content spacing here */
+.login-content,
+.reg-content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  padding-left: max(20px, env(safe-area-inset-left)) !important;
+  padding-right: max(20px, env(safe-area-inset-right)) !important;
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .auth-root,
+  .auth-inner,
+  .auth-center,
+  .auth-wrap,
+  .auth-transition-shell,
+  .auth-transition-layer,
+  .login-screen,
+  .reg-screen {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+  }
+
+  .login-screen,
+  .reg-screen {
+    min-height: 100dvh !important;
+  }
+}
+
+
+/* ---------- Minimal Login Heading ---------- */
+
+.login-title {
+  margin: 0;
+  font-size: clamp(40px, 11vw, 50px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.login-title-dark {
+  color: #10285c;
+}
+
+.login-title-grad {
+  background: linear-gradient(
+    135deg,
+    #3421c7 0%,
+    #7624df 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #68738b;
+}
+
+
+.login-form {
+  margin-top: 12px;
+}
+
+.login-info-pill strong {
+  margin-left: 3px;
+  font-weight: 650;
+  color: #263fc7;
+}
+
+/* ---------- Heading ---------- */
+
+.login-heading {
+  margin-top: clamp(28px, 6vh, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: premiumFadeUp 550ms 180ms var(--motion-ease) both;
+}
+
+.login-title {
+  margin: 0;
+  font-size: clamp(44px, 12.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.login-title-dark {
+  color: #0f2457;
+}
+
+.login-title-grad {
+  display: inline-block;
+  padding-right: 0.04em;
+  background: linear-gradient(135deg, #2f23d4 0%, #8a22ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.login-info-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: #64718c;
+  animation: premiumFadeUp 450ms 300ms var(--motion-ease) both;
+}
+
+.login-info-pill strong {
+  font-weight: 700;
+  color: #2a35c9;
+}
+
+
+
+/* ---------- Login title (final) ---------- */
+
+.login-title {
+  margin: 0;
+  font-size: clamp(44px, 12.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0f2457 !important;
+}
+
+.login-title .login-title-dark {
+  color: #0f2457 !important;
+}
+
+.login-title .login-title-grad {
+  display: inline-block;
+  padding-right: 0.04em;
+  background: linear-gradient(135deg, #2f23d4 0%, #8a22ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+
+
+
+/* ============================================================
+   FORGOT PASSWORD
+   Minimal, focused recovery screen
+   ============================================================ */
+
+.forgot-password-screen {
+  width: 100%;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+
+  box-sizing: border-box;
+}
+
+.forgot-password-content {
+  width: 100%;
+  max-width: 420px;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+}
+
+/* Back */
+
+.forgot-password-back {
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0 0 42px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #171717;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.forgot-password-back:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+.forgot-password-back:active {
+  transform: scale(0.94);
+}
+
+/* Header */
+
+.forgot-password-header {
+  margin-bottom: 34px;
+}
+
+.forgot-password-header h1 {
+  margin: 0;
+
+  font-size: clamp(32px, 8vw, 42px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+
+  color: #171717;
+}
+
+.forgot-password-header p {
+  max-width: 360px;
+
+  margin: 14px 0 0;
+
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+
+  color: #777;
+
+  letter-spacing: -0.01em;
+}
+
+/* Form */
+
+.forgot-password-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Keep the existing RegField visual design.
+  Only control its spacing here.
+*/
+
+.forgot-password-form .reg-field {
+  width: 100%;
+}
+
+/* Error / success message spacing */
+
+.forgot-password-form [role="alert"],
+.forgot-password-form [role="status"] {
+  margin-top: 12px;
+}
+
+/* Primary button */
+
+.forgot-password-button {
+  width: 100%;
+  min-height: 56px;
+
+  margin-top: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 0;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #fff;
+
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.forgot-password-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.forgot-password-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.forgot-password-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* 
+   Use the same gradient already used by your
+   existing registration/login primary buttons.
+*/
+.forgot-password-button {
+  background: linear-gradient(
+    135deg,
+    #6d5dfc 0%,
+    #7657f6 100%
+  );
+
+  box-shadow:
+    0 8px 20px rgba(109, 93, 252, 0.18);
+}
+
+/* Footer */
+
+.forgot-password-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  margin-top: 28px;
+
+  font-size: 13px;
+  line-height: 1.4;
+
+  color: #888;
+}
+
+.forgot-password-footer button {
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  font: inherit;
+  font-weight: 600;
+
+  color: #6758e8;
+
+  cursor: pointer;
+
+  transition: color 160ms ease;
+}
+
+.forgot-password-footer button:hover {
+  color: #5143d0;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 639px) {
+
+  .forgot-password-screen {
+    align-items: flex-start;
+
+    padding-top:
+      max(28px, env(safe-area-inset-top));
+  }
+
+  .forgot-password-content {
+    max-width: 420px;
+  }
+
+  .forgot-password-back {
+    margin-bottom: 54px;
+  }
+
+  .forgot-password-header {
+    margin-bottom: 30px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 34px;
+  }
+
+  .forgot-password-header p {
+    max-width: 330px;
+
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .forgot-password-button {
+    min-height: 54px;
+    border-radius: 15px;
+  }
+
+  .forgot-password-footer {
+    margin-top: 24px;
+  }
+}
+
+/* ============================================================
+   VERY SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 374px) {
+
+  .forgot-password-screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .forgot-password-back {
+    margin-bottom: 42px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 31px;
+  }
+
+  .forgot-password-header p {
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .forgot-password-back,
+  .forgot-password-button,
+  .forgot-password-footer button {
+    transition: none !important;
+  }
+}
+
+
+/* Forgot password — cleaner email icon */
+.forgot-password-form .reg-field-icon {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin-left: 16px;
+
+  color: #8b8795;
+
+  stroke-width: 1.55;
+}
+
+/* Remove the old icon divider */
+.forgot-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Give the email text a little breathing room */
+.forgot-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+
+/* ============================================================
+   RESET PASSWORD — MINIMAL FIELD ICONS
+   ============================================================ */
+
+.reset-password-form .reg-field-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-left: 17px;
+
+  color: #8f8b98;
+  stroke-width: 1.5;
+}
+
+/* Remove the old vertical divider */
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Clean spacing between icon and password text */
+.reset-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+
+/* ============================================================
+   RESET PASSWORD
+   ============================================================ */
+
+.reset-password-screen {
+  width: 100%;
+}
+
+.reset-password-content {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   Password fields
+   ------------------------------------------------------------ */
+
+.reset-password-form {
+  margin-top: 28px;
+}
+
+.reset-password-field-group {
+  width: 100%;
+}
+
+.reset-password-field-group + .reset-password-field-group {
+  margin-top: 16px;
+}
+
+/* Same minimal icon treatment as Forgot Password */
+
+.reset-password-form .reg-field-icon {
+  flex: 0 0 auto;
+
+  width: 18px;
+  height: 18px;
+
+  margin-left: 17px;
+
+  color: #8f8b98;
+  stroke-width: 1.5;
+}
+
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+.reset-password-form .reg-field input {
+  padding-left: 11px;
+}
+
+/* ------------------------------------------------------------
+   Password visibility button
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-password-toggle {
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  margin-right: 4px;
+
+  color: #96919e;
+
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #5b21d6;
+}
+
+.reset-password-form .reg-password-toggle:active {
+  transform: scale(0.92);
+}
+
+/* ------------------------------------------------------------
+   Password strength
+   ------------------------------------------------------------ */
+
+.reset-password-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 9px;
+  padding: 0 2px;
+}
+
+.reset-password-strength-bars {
+  flex: 1;
+
+  display: flex;
+  gap: 4px;
+}
+
+.reset-password-strength-bars span {
+  flex: 1;
+
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #e8e7eb;
+
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.reset-password-strength-bars span.active {
+  transform: scaleY(1.15);
+}
+
+.reset-password-strength-label {
+  min-width: 58px;
+
+  font-size: 11.5px;
+  line-height: 1;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  color: #8b8792;
+}
+
+/* ------------------------------------------------------------
+   Password match
+   ------------------------------------------------------------ */
+
+.reset-password-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 8px;
+  padding-left: 3px;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.reset-password-match.success {
+  color: #059669;
+}
+
+.reset-password-match.error {
+  color: #dc2626;
+}
+
+/* ------------------------------------------------------------
+   Button
+   ------------------------------------------------------------ */
+
+.reset-password-button {
+  margin-top: 26px;
+}
+
+/* ------------------------------------------------------------
+   Bottom sign-in
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-signin {
+  margin-top: 22px;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 639px) {
+
+  .reset-password-content {
+    max-width: 400px;
+  }
+
+  .reset-password-form {
+    margin-top: 26px;
+  }
+
+  .reset-password-field-group + .reset-password-field-group {
+    margin-top: 14px;
+  }
+
+  .reset-password-button {
+    margin-top: 24px;
+  }
+}
+
+/* ============================================================
+   RESET PASSWORD
+   ============================================================ */
+
+.reset-password-screen {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  padding:
+    max(44px, calc(env(safe-area-inset-top) + 18px))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.reset-password-content {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+
+.reset-password-header {
+  text-align: left;
+}
+
+.reset-password-title {
+  margin: 0;
+
+  font-size: clamp(30px, 8vw, 34px);
+  line-height: 1.08;
+
+  font-weight: 700;
+  letter-spacing: -0.035em;
+
+  color: #111827;
+}
+
+.reset-password-subtitle {
+  max-width: 340px;
+
+  margin: 11px 0 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #7b7a84;
+}
+
+/* ------------------------------------------------------------
+   Form
+   ------------------------------------------------------------ */
+
+.reset-password-form {
+  width: 100%;
+  margin-top: 26px;
+}
+
+.reset-password-field-group {
+  width: 100%;
+}
+
+.reset-password-field-group
+  + .reset-password-field-group {
+  margin-top: 13px;
+}
+
+/* ------------------------------------------------------------
+   Password fields
+   ------------------------------------------------------------ */
+
+.reset-password-form .reg-field {
+  width: 100%;
+  min-height: 62px;
+
+  box-sizing: border-box;
+}
+
+/* Lock icon */
+
+.reset-password-form .reg-field-icon {
+  width: 18px;
+  height: 18px;
+
+  margin-left: 17px;
+
+  color: #92909a;
+
+  stroke-width: 1.6;
+}
+
+/* No divider between icon and input */
+
+.reset-password-form .reg-field-divider {
+  display: none;
+}
+
+/* Input */
+
+.reset-password-form .reg-field input {
+  padding-left: 10px;
+
+  font-size: 16px;
+}
+
+/* Eye button */
+
+.reset-password-form .reg-password-toggle {
+  width: 44px;
+  height: 44px;
+
+  margin-right: 3px;
+
+  color: #96939d;
+
+  transition:
+    color 160ms ease,
+    transform 120ms ease;
+}
+
+.reset-password-form .reg-password-toggle:active {
+  transform: scale(0.94);
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #6846e8;
+}
+
+/* ------------------------------------------------------------
+   Password strength
+   ------------------------------------------------------------ */
+
+.reset-password-strength {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.reset-password-strength-bars {
+  flex: 1;
+
+  display: flex;
+  gap: 4px;
+}
+
+.reset-password-strength-bars span {
+  flex: 1;
+
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: #e7e6eb;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.reset-password-strength-bars span.active {
+  transform: scaleY(1.15);
+}
+
+.reset-password-strength-label {
+  min-width: 55px;
+
+  font-size: 11px;
+  line-height: 1;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  color: #85828d;
+}
+
+/* ------------------------------------------------------------
+   Password match
+   ------------------------------------------------------------ */
+
+.reset-password-match {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 7px;
+  padding-left: 3px;
+
+  font-size: 11.5px;
+  line-height: 1.4;
+
+  font-weight: 500;
+}
+
+.reset-password-match.success {
+  color: #059669;
+}
+
+.reset-password-match.error {
+  color: #dc2626;
+}
+
+/* ------------------------------------------------------------
+   Button
+   ------------------------------------------------------------ */
+
+.reset-password-button {
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 23px;
+
+  border-radius: 15px;
+
+  transition:
+    opacity 180ms ease,
+    transform 120ms ease,
+    filter 180ms ease;
+}
+
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.reset-password-button:disabled {
+  opacity: 0.48;
+
+  filter: saturate(0.55);
+
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+
+.reset-password-footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 19px;
+}
+
+.reset-password-footer button {
+  padding: 6px 10px;
+
+  border: 0;
+  background: transparent;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #5b2acb;
+
+  cursor: pointer;
+}
+
+.reset-password-footer button:active {
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------
+   Messages
+   ------------------------------------------------------------ */
+
+.reset-password-form > .auth-message,
+.reset-password-form > .success-message,
+.reset-password-form > .error-message {
+  margin-top: 12px;
+}
+
+
+/* ============================================================
+   SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 390px) {
+
+  .reset-password-screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .reset-password-title {
+    font-size: 29px;
+  }
+
+  .reset-password-subtitle {
+    font-size: 13.5px;
+  }
+
+  .reset-password-form {
+    margin-top: 23px;
+  }
+
+  .reset-password-form .reg-field {
+    min-height: 60px;
+  }
+}
+
+
+/* ============================================================
+   RESET PASSWORD BUTTON — FINAL
+   ============================================================ */
+
+.reset-password-button {
+  width: 100%;
+  height: 58px;
+
+  margin-top: 24px;
+  padding: 0 20px;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  position: relative;
+
+  border: 0;
+  border-radius: 16px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  /* Keep your existing button gradient */
+}
+
+/* IMPORTANT:
+   Override old .reg-button svg positioning */
+.reset-password-button svg {
+  position: static !important;
+
+  width: 19px;
+  height: 19px;
+
+  flex: 0 0 auto;
+
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* Disabled state */
+
+.reset-password-button:disabled {
+  opacity: 1 !important;
+
+  cursor: not-allowed;
+
+  filter: saturate(0.35);
+
+  background: linear-gradient(
+    135deg,
+    #d9d9df,
+    #cfcfd6
+  ) !important;
+
+  color: #ffffff !important;
+}
+
+.reset-password-button:disabled svg {
+  opacity: 0.9;
+}
+
+/* Active */
+
+.reset-password-button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+
+
+
+
+/* ============================================================
+   LOGIN — CLEAN / PROFESSIONAL RESTYLE (visual only, no layout changes)
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Background: calm, no blobs, no drifting animation ---------- */
+.login-bg::before,
+.login-bg::after {
+  display: none;
+}
+
+.login-bg {
+  background: radial-gradient(
+    ellipse 90% 40% at 50% 0%,
+    rgba(91, 33, 214, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+.login-screen {
+  background: #fcfbff;
+}
+
+/* ---------- Brand ---------- */
+.login-scanner {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* ---------- Info line ---------- */
+.login-info-pill {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.login-info-pill strong {
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+/* ---------- Fields: same language as your Register screen ---------- */
+.login-field {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-field:focus-within {
+  transform: none;
+  background: #ffffff;
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.login-field-invalid,
+.login-field-invalid:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* Icon: smaller, quieter, no divider */
+.login-field-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-left: 18px;
+  color: #9ca3af;
+  stroke-width: 1.6;
+}
+
+.login-field:focus-within .login-field-icon {
+  color: #5b21d6;
+  transform: none;
+}
+
+.login-field-divider {
+  display: none;
+}
+
+/* Text: neutral dark, light grey placeholder (was dark navy, looked "filled") */
+.login-field input {
+  padding: 0 14px 0 12px;
+  font-weight: 400;
+  color: #111827;
+}
+
+.login-field input::placeholder {
+  color: #9ca3af;
+}
+
+.login-field input:-webkit-autofill,
+.login-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+}
+
+/* Eye button */
+.login-password-toggle {
+  color: #9ca3af;
+  margin-right: 6px;
+}
+
+.login-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+/* ---------- Forgot password ---------- */
+.login-forgot-wrapper {
+  padding-right: 2px;
+}
+
+.login-forgot {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.login-forgot::after {
+  display: none;               /* remove animated underline */
+}
+
+.login-forgot:hover {
+  color: #4318a8;
+}
+
+/* ---------- Primary button ---------- */
+.login-button {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  font-size: 17px;
+  font-weight: 600;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.login-button::before {
+  display: none;               /* remove light sweep */
+}
+
+.login-button:hover:not(:disabled) {
+  transform: none;
+  background-position: 0 0;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.login-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+}
+
+.login-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login-button:hover svg {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* ---------- Create account ---------- */
+.login-create-account {
+  font-size: 14px;
+  color: #6b7280;
+  gap: 6px;
+}
+
+.login-create-account button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.login-create-account button:hover {
+  color: #4318a8;
+  transform: none;
+}
+
+
+
+
+/* ============================================================
+   RESET PASSWORD — CLEAN / PROFESSIONAL RESTYLE (visual only)
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Page background: same calm tone as Login ---------- */
+.reset-password-screen {
+  background: #fcfbff;
+}
+
+/* ---------- Header ---------- */
+.reset-password-title {
+  color: #111827;
+  font-weight: 700;
+}
+
+.reset-password-subtitle {
+  color: #6b7280;
+}
+
+/* ---------- Fields: same language as Login / Register ---------- */
+.reset-password-form .reg-field {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset-password-form .reg-field:focus-within {
+  transform: none;
+  border-color: #5b21d6;
+  box-shadow: 0 0 0 3px rgba(91, 33, 214, 0.1);
+}
+
+.reset-password-form .reg-field-invalid,
+.reset-password-form .reg-field-invalid:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* Icon: quiet grey, turns purple on focus */
+.reset-password-form .reg-field-icon {
+  color: #9ca3af;
+  transition: color 0.2s ease;
+}
+
+.reset-password-form .reg-field:focus-within .reg-field-icon {
+  color: #5b21d6;
+}
+
+/* Text */
+.reset-password-form .reg-field input {
+  font-weight: 400;
+  color: #111827;
+}
+
+.reset-password-form .reg-field input::placeholder {
+  color: #9ca3af;
+}
+
+.reset-password-form .reg-field input:-webkit-autofill,
+.reset-password-form .reg-field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+}
+
+/* Eye button */
+.reset-password-form .reg-password-toggle {
+  color: #9ca3af;
+}
+
+.reset-password-form .reg-password-toggle:hover {
+  color: #5b21d6;
+  background: rgba(91, 33, 214, 0.06);
+}
+
+/* ---------- Strength meter ---------- */
+.reset-password-strength-bars span {
+  height: 4px;
+  background: #e5e7eb;
+}
+
+.reset-password-strength-bars span.active {
+  transform: none;
+}
+
+.reset-password-strength-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Match message ---------- */
+.reset-password-match {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* ---------- Primary button (same as Login) ---------- */
+.reset-password-button {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.reset-password-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Disabled: soft tint instead of a flat grey block */
+.reset-password-button:disabled {
+  background: #e9e7f5 !important;
+  color: #8b87a8 !important;
+  filter: none;
+  box-shadow: none;
+  opacity: 1 !important;
+}
+
+.reset-password-button:disabled svg {
+  opacity: 1;
+}
+
+/* ---------- Back to sign in ---------- */
+.reset-password-footer button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b21d6;
+}
+
+.reset-password-footer button:hover {
+  color: #4318a8;
+}
+
+
+/* ============================================================
+   RESET PASSWORD — MATCH REGISTER / LOGIN FEEL
+   Paste at the very END of Login.css
+   ============================================================ */
+
+/* ---------- Page frame: same as .reg-screen / .reg-content ---------- */
+.reset-password-screen {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+}
+
+.reset-password-content {
+  max-width: 400px;
+}
+
+/* ---------- Header: same sizes as Register ---------- */
+.reset-password-header {
+  margin-top: 0;
+}
+
+.reset-password-title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.reset-password-subtitle {
+  max-width: none;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* ---------- Form spacing: same rhythm as Register ---------- */
+.reset-password-form {
+  margin-top: 24px;
+}
+
+.reset-password-field-group + .reset-password-field-group {
+  margin-top: 12px;
+}
+
+/* ---------- Fields: same height as Register / Login ---------- */
+.reset-password-form .reg-field {
+  height: 52px;
+  min-height: 52px;
+}
+
+.reset-password-form .reg-field-icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 16px;
+}
+
+.reset-password-form .reg-field input {
+  padding-left: 12px;
+}
+
+/* ---------- Button: same size as Register's ---------- */
+.reset-password-button {
+  height: 54px;
+  min-height: 54px;
+  margin-top: 28px;
+  font-size: 16px;
+}
+
+/* ---------- Footer ---------- */
+.reset-password-footer {
+  margin-top: 20px;
+}
+
+/* ---------- Entrance animation: same as Register ---------- */
+.reset-password-header {
+  animation: registerReveal 450ms 100ms var(--motion-ease) both;
+}
+
+.reset-password-form {
+  animation: registerReveal 500ms 200ms var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reset-password-header,
+  .reset-password-form {
+    animation: none !important;
+  }
+}
+
+
+/* ============================================================
+   PRIMARY BUTTONS — ONE CONSISTENT STYLE
+   Login · Register · OTP · Forgot · Reset
+   Paste at the very END of Login.css
+   ============================================================ */
+
+.login-button,
+.reg-button,
+.forgot-password-button,
+.reset-password-button {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Remove the shine sweep */
+.reg-button::before {
+  display: none;
+}
+
+/* Hover / press */
+.reg-button:hover:not(:disabled),
+.forgot-password-button:hover:not(:disabled),
+.reset-password-button:hover:not(:disabled) {
+  transform: none;
+  background-position: 0 0;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.26);
+}
+
+.reg-button:active:not(:disabled),
+.forgot-password-button:active:not(:disabled),
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Arrow / check icon: same size, no sliding */
+.reg-button svg,
+.forgot-password-button svg,
+.reset-password-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.reg-button:hover svg {
+  transform: none;
+}
+
+/* Disabled (empty form): soft tint, readable text.
+   While loading (aria-busy) the button keeps its gradient + spinner. */
+.reg-button:disabled:not([aria-busy="true"]),
+.forgot-password-button:disabled:not([aria-busy="true"]),
+.reset-password-button:disabled:not([aria-busy="true"]) {
+  background: #e9e7f5 !important;
+  color: #8b87a8 !important;
+  box-shadow: none;
+  filter: none;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+.reg-button[aria-busy="true"]:disabled,
+.forgot-password-button[aria-busy="true"]:disabled,
+.reset-password-button[aria-busy="true"]:disabled {
+  background: linear-gradient(100deg, #2563eb 0%, #5b21d6 100%) !important;
+  color: #ffffff !important;
+  opacity: 0.85 !important;
+  filter: none;
+  cursor: default;
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD — TABLET / iPAD
+   Matches the clean centered layout
+   ============================================================ */
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  .forgot-password-screen {
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-top: max(32px, env(safe-area-inset-top));
+    padding-right: max(32px, env(safe-area-inset-right));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    padding-left: max(32px, env(safe-area-inset-left));
+  }
+
+  .forgot-password-content {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Back arrow */
+  .forgot-password-back {
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 42px;
+
+    border-radius: 12px;
+  }
+
+  /* Heading */
+  .forgot-password-header {
+    margin-bottom: 34px;
+  }
+
+  .forgot-password-header h1 {
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .forgot-password-header p {
+    max-width: 360px;
+
+    margin-top: 14px;
+
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Input */
+  .forgot-password-form .reg-field {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .forgot-password-form .reg-field input {
+    font-size: 15px;
+  }
+
+  /* Button */
+  .forgot-password-button {
+    width: 100%;
+    min-height: 56px;
+
+    margin-top: 16px;
+
+    border-radius: 16px;
+
+    font-size: 15px;
+  }
+
+  /* Footer */
+  .forgot-password-footer {
+    margin-top: 28px;
+
+    font-size: 13px;
+  }
+}
+
+
+
+/* jkdjfgdjfgldjksf */
+
+
+/* =========================================================
+   GLOBAL AUTH CONSISTENCY
+   Keep this block at the VERY END of the stylesheet
+   ========================================================= */
+
+/* Consistent box sizing */
+.auth-container *,
+.auth-container *::before,
+.auth-container *::after {
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal overflow on every screen */
+.auth-container,
+.auth-container > *,
+.auth-container [class*="-screen"] {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Consistent buttons */
+.auth-container button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Consistent focus state */
+.auth-container button:focus-visible,
+.auth-container input:focus-visible,
+.auth-container textarea:focus-visible {
+  outline: 2px solid rgba(91, 33, 214, 0.28);
+  outline-offset: 2px;
+}
+
+/* Consistent page content width */
+.reg-content,
+.forgot-password-content {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Consistent footer / text below primary button */
+.login-create-account,
+.forgot-password-footer {
+  margin-top: 5px;
+}
+
+/* Any similar footer/text below a primary button */
+.email-verified-footer,
+.reset-password-footer,
+.reg-footer,
+.auth-footer {
+  margin-top: 5px;
+}
+
+/* Keep footer content centered and visually consistent */
+.login-create-account,
+.forgot-password-footer,
+.email-verified-footer,
+.reset-password-footer,
+.reg-footer,
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+/* Consistent primary button interaction */
+.login-button,
+.reg-button,
+.forgot-password-button,
+.email-verified-button,
+.reset-password-button {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.login-button:hover:not(:disabled),
+.reg-button:hover:not(:disabled),
+.forgot-password-button:hover:not(:disabled),
+.email-verified-button:hover:not(:disabled),
+.reset-password-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.login-button:active:not(:disabled),
+.reg-button:active:not(:disabled),
+.forgot-password-button:active:not(:disabled),
+.email-verified-button:active:not(:disabled),
+.reset-password-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Prevent buttons from overflowing on smaller devices */
+.login-button,
+.reg-button,
+.forgot-password-button,
+.email-verified-button,
+.reset-password-button {
+  max-width: 100%;
+}
+
+/* Consistent mobile spacing */
+@media (max-width: 639px) {
+  .reg-content,
+  .forgot-password-content {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .login-create-account,
+  .forgot-password-footer,
+  .email-verified-footer,
+  .reset-password-footer,
+  .reg-footer,
+  .auth-footer {
+    width: 100%;
+  }
+}
+
+/* iPad / tablet consistency */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .reg-content,
+  .forgot-password-content {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* Respect accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .login-button,
+  .reg-button,
+  .forgot-password-button,
+  .email-verified-button,
+  .reset-password-button {
+    transition: none !important;
+  }
+
+  .login-button:hover:not(:disabled),
+  .reg-button:hover:not(:disabled),
+  .forgot-password-button:hover:not(:disabled),
+  .email-verified-button:hover:not(:disabled),
+  .reset-password-button:hover:not(:disabled),
+  .login-button:active:not(:disabled),
+  .reg-button:active:not(:disabled),
+  .forgot-password-button:active:not(:disabled),
+  .email-verified-button:active:not(:disabled),
+  .reset-password-button:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL AUTH SPACING OVERRIDES
+   ========================================================= */
+
+.login-create-account,
+.reg-signin,
+.forgot-password-footer,
+.email-verified-footer,
+.reset-password-footer,
+.auth-footer {
+  margin-top: 5px !important;
+}
+
+
+/* ============================================================
+   KEYBOARD SAFE AUTH LAYOUT
+   ============================================================ */
+
+.login-screen,
+.reg-screen {
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+
+  box-sizing: border-box !important;
+}
+
+
+/* ============================================================
+   KEYBOARD — KEEP AUTH SCREEN FULL SIZE
+   ============================================================ */
+
+.auth-root {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow: hidden !important;
+}
+
+.auth-inner {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.auth-center {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.auth-wrap {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.auth-transition-shell {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow: hidden !important;
+}
+
+.auth-transition-layer {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.login-screen,
+.reg-screen {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.login-bg {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+/* ============================================================
+   FINAL KEYBOARD FIX — DO NOT USE DVH
+   ============================================================ */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-root {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow: hidden !important;
+}
+
+.auth-inner {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.auth-center {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.auth-wrap {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.auth-transition-shell {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+}
+
+.auth-transition-layer {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.login-screen,
+.reg-screen {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.login-bg {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  pointer-events: none !important;
+}
+
+
+/* ============================================================
+   KEEP BRAND + CONTROLS STABLE WHEN THE KEYBOARD OPENS
+   (the keyboard shrinks the viewport, which must not resize the UI)
+   ============================================================ */
+
+.login-content > * {
+  flex-shrink: 0;
+}
+
+.login-logo {
+  width: clamp(170px, 58vw, 240px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.login-scanner {
+  margin-top: -20px;
+  flex-shrink: 0;
+}
+
+.login-field {
+  height: 58px;
+}
+
+.login-button {
+  height: 62px;
+}
+
+/* Only shrink for genuinely short landscape screens, not keyboard-open portrait */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-logo { width: 150px; }
+  .login-field { height: 52px; }
+  .login-button { height: 54px; }
+}
+
+
+/* ============================================================
+   FINAL — KEEP LOGO / DEVICE TEXT / CONTROLS STABLE
+   iPhone + iPad, with or without the keyboard open.
+   Keep this block at the VERY END of Login.css.
+   ============================================================ */
+
+/* Stop flex from squeezing the brand block when height drops */
+.login-content > * {
+  flex-shrink: 0;
+}
+
+/* Logo + device text: fixed size, always */
+.login-logo {
+  width: clamp(170px, 58vw, 240px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.login-scanner {
+  margin-top: -20px;
+  flex-shrink: 0;
+}
+
+/* Fields + button: fixed size, always
+   (cancels the old `max-height: 700px` shrink rule) */
+.login-field {
+  height: 58px;
+}
+
+.login-button {
+  height: 62px;
+}
+
+/* Phone landscape only: allow a smaller layout.
+   Width cap keeps iPads (1024px+ in landscape) out of this. */
+@media (max-height: 500px) and (max-width: 940px) and (orientation: landscape) {
+  .login-logo {
+    width: 150px;
+  }
+
+  .login-field {
+    height: 52px;
+  }
+
+  .login-button {
+    height: 54px;
+  }
+}
+
+/* iPad landscape (keyboard open or not): cancel the old
+   `max-height: 500px` landscape spacing rule */
+@media (min-width: 941px) {
+  .login-content {
+    padding-top: max(28px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+
+  .login-heading {
+    margin-top: clamp(28px, 6vh, 52px);
+  }
+
+  .login-form {
+    margin-top: 12px;
+  }
+}
+
+
+/* ============================================================
+   EMAIL VERIFIED SCREEN
+   ============================================================ */
+
+.verified-screen {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fcfbff;
+}
+
+.verified-content {
+  width: 100%;
+  max-width: 400px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.verified-logo {
+  width: clamp(150px, 50vw, 200px);
+  height: auto;
+  display: block;
+}
+
+/* ============================================================
+   TRANSITION STAGE — LAYERS OVERLAP, NEVER STACK
+   Keep at the VERY END of Login.css
+   ============================================================ */
+
+.auth-transition-shell {
+  position: relative !important;
+  display: block !important;          /* no grid: layers are absolutely placed */
+  overflow: clip !important;          /* cannot be scrolled by scrollIntoView */
+}
+
+.auth-transition-layer {
+  position: absolute !important;
+  inset: 0 !important;                /* every screen fills the same box */
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.auth-root,
+.auth-inner,
+.auth-center,
+.auth-wrap {
+  overflow: clip !important;
+}
+
+/* Each screen scrolls inside its own layer */
+.login-screen,
+.reg-screen,
+.forgot-password-screen,
+.reset-password-screen,
+.verified-screen {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+
+/* ============================================================
+   EMAIL VERIFIED OVERLAY
+   ============================================================ */
+
+.verified-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+
+  background: #fcfbff;
+  overflow-y: auto;
+  animation: authFade 260ms ease-out both;
+}
+
+.verified-content {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.verified-logo {
+  width: clamp(150px, 50vw, 200px);
+  height: auto;
+  display: block;
+}
+
+
+
+
+/* KEYBOARD SPACE */
+.login-content,
+.reg-content {
+  padding-bottom: calc(
+    max(32px, env(safe-area-inset-bottom)) + var(--kb, 0px)
+  ) !important;
+  transition: padding-bottom 0.25s ease;
+}
+
+.forgot-password-screen {
+  padding-bottom: calc(
+    max(24px, env(safe-area-inset-bottom)) + var(--kb, 0px)
+  ) !important;
+  transition: padding-bottom 0.25s ease;
+}
+
+.login-screen,
+.reg-screen,
+.forgot-password-screen {
+  scroll-padding-bottom: 24px;
+}
+
+/* KEYBOARD SPACE */
+.login-content,
+.reg-content {
+  padding-bottom: calc(
+    max(32px, env(safe-area-inset-bottom)) + var(--kb, 0px)
+  ) !important;
+  transition: padding-bottom 0.25s ease;
+}
+
+.forgot-password-screen {
+  padding-bottom: calc(
+    max(24px, env(safe-area-inset-bottom)) + var(--kb, 0px)
+  ) !important;
+  transition: padding-bottom 0.25s ease;
+}
+
+.login-screen,
+.reg-screen,
+.forgot-password-screen {
+  scroll-padding-bottom: 24px;
+}
+
+
+.auth-transition-layer > div {
+  height: 100%;
+}

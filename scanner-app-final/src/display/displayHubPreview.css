@@ -1,0 +1,380 @@
+.preview-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   SHARED SHADOW
+============================================================ */
+
+.sequence-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 45px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.13);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+/* ============================================================
+   ROTATE
+============================================================ */
+
+.rotate-stage {
+  position: relative;
+  width: 82px;
+  height: 72px;
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+.rotate-card {
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  width: 42px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: white;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: rotateCard 4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.rotate-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes rotateCard {
+  0%   { transform: translate3d(0, 0, 45px) rotateZ(0deg); }
+  25%  { transform: translate3d(0, 0, 45px) rotateZ(90deg); }
+  50%  { transform: translate3d(0, 0, 45px) rotateZ(180deg); }
+  75%  { transform: translate3d(0, 0, 45px) rotateZ(270deg); }
+  100% { transform: translate3d(0, 0, 45px) rotateZ(360deg); }
+}
+
+/* ============================================================
+   EQUALIZER
+============================================================ */
+
+.equalizer-stage {
+  position: relative;
+  width: 82px;
+  height: 72px;
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+.equalizer-card {
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  width: 42px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: white;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: equalizerMove 2.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.equalizer-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes equalizerMove {
+  0%   { transform: translate3d(0, 16px, 30px); }
+  25%  { transform: translate3d(0, -16px, 45px); }
+  50%  { transform: translate3d(0, 16px, 30px); }
+  75%  { transform: translate3d(0, -16px, 45px); }
+  100% { transform: translate3d(0, 16px, 30px); }
+}
+
+/* ============================================================
+   SEQUENCE
+============================================================ */
+
+.sequence-stage {
+  position: relative;
+  width: 100px;
+  height: 76px;
+  perspective: 600px;
+  transform-style: preserve-3d;
+}
+
+.sequence-card {
+  position: absolute;
+  width: 42px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: white;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.17);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.sequence-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sequence-card-1 {
+  left: 8px;
+  top: 8px;
+  z-index: 3;
+  animation: sequenceOne 3.6s ease-in-out infinite;
+}
+
+.sequence-card-2 {
+  left: 29px;
+  top: 8px;
+  z-index: 2;
+  animation: sequenceTwo 3.6s ease-in-out infinite;
+}
+
+.sequence-card-3 {
+  left: 50px;
+  top: 8px;
+  z-index: 1;
+  animation: sequenceThree 3.6s ease-in-out infinite;
+}
+
+@keyframes sequenceOne {
+  0%, 100% { transform: translate3d(0, 0, 20px) rotateZ(-6deg); }
+  33%      { transform: translate3d(21px, 0, 5px) rotateZ(0deg); }
+  66%      { transform: translate3d(42px, 0, -5px) rotateZ(6deg); }
+}
+
+@keyframes sequenceTwo {
+  0%, 100% { transform: translate3d(0, 0, 5px) rotateZ(0deg); }
+  33%      { transform: translate3d(21px, 0, 20px) rotateZ(0deg); }
+  66%      { transform: translate3d(-21px, 0, 20px) rotateZ(0deg); }
+}
+
+@keyframes sequenceThree {
+  0%, 100% { transform: translate3d(0, 0, -5px) rotateZ(6deg); }
+  33%      { transform: translate3d(-21px, 0, 5px) rotateZ(0deg); }
+  66%      { transform: translate3d(-42px, 0, 20px) rotateZ(-6deg); }
+}
+
+/* ============================================================
+   REMOVE
+============================================================ */
+
+.remove-stage {
+  position: relative;
+  width: 100px;
+  height: 76px;
+  perspective: 600px;
+  transform-style: preserve-3d;
+}
+
+.remove-card {
+  position: absolute;
+  width: 42px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: white;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.17);
+  will-change: transform, opacity;
+}
+
+.remove-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.remove-card-1 {
+  left: 8px;
+  top: 8px;
+  z-index: 3;
+  animation: removeCardOne 3.8s ease-in-out infinite;
+}
+
+.remove-card-2 {
+  left: 29px;
+  top: 8px;
+  z-index: 2;
+  animation: removeCardTwo 3.8s ease-in-out infinite;
+}
+
+.remove-card-3 {
+  left: 50px;
+  top: 8px;
+  z-index: 1;
+  animation: removeCardThree 3.8s ease-in-out infinite;
+}
+
+@keyframes removeCardOne {
+  0%, 65% {
+    transform: translate3d(0, 0, 20px) rotateZ(0deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate3d(-45px, 18px, 30px) rotateZ(-18deg);
+    opacity: 0;
+  }
+  88%, 100% {
+    transform: translate3d(0, 0, 20px) rotateZ(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes removeCardTwo {
+  0%, 45% {
+    transform: translate3d(0, 0, 10px) rotateZ(0deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(0, -15px, 30px) rotateZ(12deg);
+    opacity: 0;
+  }
+  70%, 100% {
+    transform: translate3d(0, 0, 10px) rotateZ(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes removeCardThree {
+  0%, 25% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(45px, 15px, 30px) rotateZ(18deg);
+    opacity: 0;
+  }
+  50%, 100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   PERSON
+============================================================ */
+
+.person-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 252, 0.7),
+    rgba(241, 245, 249, 0.95)
+  );
+}
+
+.person-track {
+  position: absolute;
+  left: 0;
+  bottom: 9px;
+  width: 100%;
+  height: 65px;
+  animation: personWalk 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.person-image {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  transform-origin: center bottom;
+  animation: personDirection 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.person-shadow {
+  position: absolute;
+  left: 3px;
+  bottom: -2px;
+  width: 29px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.14);
+  filter: blur(2px);
+  animation: personShadow 4.5s ease-in-out infinite;
+}
+
+@keyframes personWalk {
+  0%   { transform: translateX(0); }
+  45%  { transform: translateX(calc(100% - 34px)); }
+  50%  { transform: translateX(calc(100% - 34px)); }
+  95%  { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes personDirection {
+  0%   { transform: scaleX(1); }
+  48%  { transform: scaleX(1); }
+  50%  { transform: scaleX(-1); }
+  95%  { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes personShadow {
+  0%   { transform: scaleX(1);   opacity: 0.45; }
+  45%  { transform: scaleX(0.9); opacity: 0.3; }
+  50%  { transform: scaleX(1);   opacity: 0.45; }
+  95%  { transform: scaleX(0.9); opacity: 0.3; }
+  100% { transform: scaleX(1);   opacity: 0.45; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-card,
+  .equalizer-card,
+  .sequence-card-1,
+  .sequence-card-2,
+  .sequence-card-3,
+  .remove-card-1,
+  .remove-card-2,
+  .remove-card-3,
+  .person-track,
+  .person-image,
+  .person-shadow {
+    animation: none;
+  }
+}

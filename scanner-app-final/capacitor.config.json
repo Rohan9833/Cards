@@ -1,0 +1,17 @@
+{
+  "appId": "com.digilateral.activa",
+  "appName": "Acti-va",
+  "packageClassList": [
+    "BonjourPlugin"
+  ],
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": true,
+      "appId": "com.digilateral.activa"
+    },
+    "Keyboard": {
+      "resize": "none"
+    }
+  },
+  "webDir": "dist"
+}

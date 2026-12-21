@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+dist-ssr/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local environment
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android generated files
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/capacitor-cordova-android-plugins/
+
+# iOS generated files
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+
+# Archives
+*.zip
